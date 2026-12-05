@@ -41,7 +41,7 @@ const CIVIL_PHASES: CivilPhase[] = [
       "Chlorpyrifos anti-termite chemical soil barrier",
       "Seismic tie plinth beam casting per IS 456"
     ],
-    image: "/images/nav/projects.jpg",
+    image: "/images/portfolio/hall-exterior.jpg",
     badge: "IS 456 M25 Mix",
     accentBg: "bg-[#0d0d0d]",
     borderAccent: "border-neutral-800",
@@ -58,7 +58,7 @@ const CIVIL_PHASES: CivilPhase[] = [
       "21-day continuous ponding water curing standard",
       "Laser-aligned vertical plumb line with 0mm deviation"
     ],
-    image: "/images/nav/estimator.jpg",
+    image: "/images/portfolio/elevation-3d.jpg",
     badge: "Fe550D TMT Ductile",
     accentBg: "bg-[#141414]",
     borderAccent: "border-neutral-800",
@@ -75,7 +75,7 @@ const CIVIL_PHASES: CivilPhase[] = [
       "Fiber chicken-mesh at all beam-brick joints",
       "Double-coat weather-resistant external plaster"
     ],
-    image: "/images/nav/home.jpg",
+    image: "/images/portfolio/duplex-staircase.jpg",
     badge: "Thermal Insulation",
     accentBg: "bg-[#0d0d0d]",
     borderAccent: "border-neutral-800",
@@ -92,7 +92,7 @@ const CIVIL_PHASES: CivilPhase[] = [
       "UPVC soundproof multi-chamber glass windows",
       "Polished jet-black granite platform with Franke sink"
     ],
-    image: "/images/nav/about.jpg",
+    image: "/images/portfolio/kitchen-modular.jpg",
     badge: "Vitrified & Teak",
     accentBg: "bg-[#141414]",
     borderAccent: "border-neutral-800",
@@ -109,7 +109,7 @@ const CIVIL_PHASES: CivilPhase[] = [
       "10-bar hydraulic pressure testing on all pipelines",
       "Kohler / Jaquar water-saving wall-hung sanitary fittings"
     ],
-    image: "/images/nav/contact.jpg",
+    image: "/images/portfolio/bath-slate.jpg",
     badge: "10-Bar Hydro Tested",
     accentBg: "bg-[#0d0d0d]",
     borderAccent: "border-neutral-800",
@@ -126,7 +126,7 @@ const CIVIL_PHASES: CivilPhase[] = [
       "Deep industrial post-construction handover cleaning",
       "Full As-Built CAD dossier & 10-year warranty handbook"
     ],
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/portfolio/courtyard-foyer.jpg",
     badge: "10-Yr Bonded Guarantee",
     accentBg: "bg-[#141414]",
     borderAccent: "border-neutral-800",

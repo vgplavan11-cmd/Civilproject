@@ -122,8 +122,8 @@ export default function AboutPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="relative h-72 sm:h-80 md:h-96 rounded-2xl overflow-hidden border border-slate-200 shadow-xl group">
                   <Image
-                    src="/images/civil-blueprint-hero.jpg"
-                    alt="Active Civil Framing Site"
+                    src="/images/portfolio/duplex-staircase.jpg"
+                    alt="Active Civil Framing & Duplex Interior"
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -136,8 +136,8 @@ export default function AboutPage() {
                 <div className="space-y-4 flex flex-col justify-between">
                   <div className="relative h-36 sm:h-44 rounded-2xl overflow-hidden border border-slate-200 shadow-md group">
                     <Image
-                      src="/images/xyz-crest-2bhk.png"
-                      alt="Modern 2BHK Elevation"
+                      src="/images/portfolio/ms-hall-plaque.jpg"
+                      alt="Elite Homes Constructed Hall"
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -149,8 +149,8 @@ export default function AboutPage() {
 
                   <div className="relative h-36 sm:h-44 rounded-2xl overflow-hidden border border-slate-200 shadow-md group">
                     <Image
-                      src="/images/xyz-royal-3bhk.png"
-                      alt="Luxury 3BHK Villa"
+                      src="/images/portfolio/courtyard-foyer.jpg"
+                      alt="Architectural Courtyard & Teak Finish"
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />

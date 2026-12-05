@@ -21,31 +21,31 @@ const CIVIL_NAV_ITEMS: InteractiveLinkItem[] = [
   {
     heading: "Home",
     subheading: "Building Spaces, Elevating Lives",
-    imgSrc: "/images/nav/home.jpg",
+    imgSrc: "/images/portfolio/hall-exterior.jpg",
     href: "/"
   },
   {
     heading: "About Us",
     subheading: "Our Story & Architectural Vision",
-    imgSrc: "/images/nav/about.jpg",
+    imgSrc: "/images/portfolio/ms-hall-plaque.jpg",
     href: "/about"
   },
   {
     heading: "Projects",
     subheading: "Turnkey 2BHK, 3BHK & Villa Models",
-    imgSrc: "/images/nav/projects.jpg",
+    imgSrc: "/images/portfolio/duplex-staircase.jpg",
     href: "/projects"
   },
   {
     heading: "Pricing",
     subheading: "Instant Construction Cost Calculator",
-    imgSrc: "/images/nav/estimator.jpg",
+    imgSrc: "/images/portfolio/office-reception.jpg",
     href: "/estimator"
   },
   {
     heading: "Contact Us",
     subheading: "Madurai Office & Consultations",
-    imgSrc: "/images/nav/contact.jpg",
+    imgSrc: "/images/portfolio/office-executive.jpg",
     href: "/contact"
   }
 ];

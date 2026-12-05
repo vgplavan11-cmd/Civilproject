@@ -59,7 +59,7 @@ export default function HomePage() {
         {/* Construction blueprint photographic background */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/civil-blueprint-hero.jpg"
+            src="/images/portfolio/hall-exterior.jpg"
             alt="Elite Homes Civil Engineering & Construction"
             fill
             sizes="100vw"
