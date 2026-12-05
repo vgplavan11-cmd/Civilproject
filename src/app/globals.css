@@ -213,3 +213,26 @@ h1, h2, h3, .font-display {
   will-change: transform;
   transform: translateZ(0);
 }
+
+@keyframes floatSubtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.anim-float-subtle-1 {
+  animation: 4.8s ease-in-out infinite floatSubtle;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.anim-float-subtle-2 {
+  animation: 5.4s ease-in-out 0.6s infinite floatSubtle;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.anim-float-subtle-3 {
+  animation: 5.1s ease-in-out 1.2s infinite floatSubtle;
+  will-change: transform;
+  transform: translateZ(0);
+}

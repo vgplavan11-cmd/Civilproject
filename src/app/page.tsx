@@ -110,10 +110,10 @@ export default function HomePage() {
           </div>
 
           {/* Bottom Floating Bento Dock (Matching Reference Image 3) */}
-          <div className="relative z-10 px-4 sm:px-8 lg:px-10 pb-5 sm:pb-7">
+          <div className="relative z-10 px-4 sm:px-8 lg:px-10 pb-6 sm:pb-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
               {/* 1. Featured Project Switcher Card (Bottom-Left) */}
-              <div className="lg:col-span-5 bg-white/90 backdrop-blur-xl border border-white/80 rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 shadow-xl flex items-center gap-4">
+              <div className="lg:col-span-5 bg-white/90 backdrop-blur-xl border border-white/80 rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 shadow-2xl flex items-center gap-4 anim-float-subtle-1">
                 <Link
                   href={`/projects/${featuredProject.id}`}
                   className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shrink-0 border border-neutral-200 group"
@@ -174,7 +174,7 @@ export default function HomePage() {
               </div>
 
               {/* 2. Key Highlights Bento Pill (Bottom-Center) */}
-              <div className="lg:col-span-4 bg-white/85 backdrop-blur-xl border border-white/80 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-xl flex flex-col justify-center">
+              <div className="lg:col-span-4 bg-white/85 backdrop-blur-xl border border-white/80 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col justify-center anim-float-subtle-2">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500 mb-2.5 block">
                   Core Commitments
                 </span>
@@ -194,7 +194,7 @@ export default function HomePage() {
               {/* 3. Dark Mars Black Vision CTA Card (Bottom-Right) */}
               <Link
                 href="/contact"
-                className="lg:col-span-3 bg-[#121212] hover:bg-black text-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-xl border border-neutral-800 flex flex-col justify-between group transition-all"
+                className="lg:col-span-3 bg-[#121212] hover:bg-black text-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl border border-neutral-800 flex flex-col justify-between group transition-all anim-float-subtle-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="relative w-10 h-10 rounded-full overflow-hidden border border-neutral-700 shrink-0">
