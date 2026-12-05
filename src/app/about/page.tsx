@@ -65,19 +65,15 @@ export default function AboutPage() {
                 <span>About Elite Home</span>
               </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light text-neutral-950 tracking-tight leading-[1.08]">
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-neutral-950 tracking-tight leading-[1.06]">
                 Building Spaces, <br />
                 <span className="font-editorial italic font-semibold text-[#9e7339]">
                   Elevating Lives.
                 </span>
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed font-normal">
-                Elite Home is a construction business dedicated to providing reliable construction services and quality workmanship. We understand that building a home is an important investment, and we focus on understanding each customer&apos;s requirements, budget and expectations.
-              </p>
-
-              <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
-                Our goal is to build lasting relationships through trust, transparency and commitment to quality.
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-lg">
+                Dedicated to reliable construction services and quality workmanship—focused on your requirements, budget, and lasting trust.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -186,7 +182,7 @@ export default function AboutPage() {
             <span className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold block mb-2">
               Our Purpose
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight">
+            <h2 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
               Vision &amp; <span className="font-editorial italic font-semibold text-amber-400">Mission</span>
             </h2>
           </div>
@@ -284,11 +280,11 @@ export default function AboutPage() {
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-neutral-500 block mb-2">
               Our Commitment
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">
+            <h2 className="font-display text-3xl sm:text-5xl font-bold text-slate-950 tracking-tight">
               Built on Trust &amp; Transparency
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2">
-              We focus on understanding each customer&apos;s requirements, budget, and expectations.
+            <p className="text-xs text-slate-500 mt-2">
+              Understanding each customer&apos;s requirements, budget, and expectations.
             </p>
           </div>
 

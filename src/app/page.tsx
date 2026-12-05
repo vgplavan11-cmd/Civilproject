@@ -68,16 +68,16 @@ export default function HomePage() {
               </div>
 
               {/* Editorial Display Headline */}
-              <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-light tracking-[-0.03em] leading-[1.06] text-neutral-950">
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.03em] leading-[1.04] text-neutral-950">
                 Building Spaces, <br />
                 <span className="font-editorial italic font-semibold text-[#9e7339]">
                   Elevating Lives.
                 </span>
               </h1>
 
-              {/* Description */}
-              <p className="text-xs sm:text-sm lg:text-base text-neutral-700 leading-relaxed max-w-xl font-medium">
-                At Elite Home, we believe every building begins with a vision. We provide construction solutions focused on quality workmanship, proper planning, reliable materials and customer satisfaction. From the initial planning stage to the final handover, we aim to make every construction journey smooth and dependable.
+              {/* Concise Description */}
+              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-lg font-normal">
+                Construction solutions focused on quality workmanship, proper planning, reliable materials, and customer satisfaction—from initial planning to final handover.
               </p>
 
               {/* Pill CTA Buttons */}
@@ -239,18 +239,18 @@ export default function HomePage() {
               </span>
             </div>
 
-            <div className="lg:col-span-9 space-y-5">
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-light text-neutral-950 tracking-tight leading-[1.24]">
-                Every building we create is a commitment to{" "}
+            <div className="lg:col-span-9 space-y-4">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-950 tracking-tight leading-[1.14]">
+                Crafted for{" "}
                 <span className="font-editorial italic font-semibold text-[#9e7339]">
                   quality workmanship
                 </span>
-                , proper planning, and customer satisfaction.
+                , proper planning, and trust.
               </h2>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                <p className="text-xs sm:text-sm text-neutral-600 max-w-xl leading-relaxed">
-                  We understand that building a home is an important investment, and we focus on understanding each customer&apos;s requirements, budget, and expectations.
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <p className="text-xs text-neutral-500 max-w-md leading-relaxed">
+                  Focused on your requirements, budget, and lasting satisfaction.
                 </p>
 
                 <Link
@@ -325,17 +325,17 @@ export default function HomePage() {
          ========================================================================= */}
       <section className="py-20 bg-[#f7f6f3] border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="text-[11px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-1.5">
+              <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-1">
                 What We Deliver
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-neutral-950 tracking-tight">
+              <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-neutral-950 tracking-tight leading-none">
                 Our <span className="font-editorial italic font-semibold">Services</span>
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-neutral-600 max-w-md">
-              Comprehensive residential, commercial, renovation, and management solutions tailored to your vision.
+            <p className="text-xs text-neutral-500 max-w-sm">
+              Residential, commercial, renovation, and management solutions.
             </p>
           </div>
 
@@ -354,17 +354,17 @@ export default function HomePage() {
                   />
                 </div>
 
-                <div className="p-5 flex-1 flex flex-col justify-between">
+                <div className="p-4 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-base font-black text-neutral-950 tracking-tight leading-snug mb-2">
+                    <h3 className="text-sm sm:text-base font-bold text-neutral-950 tracking-tight leading-snug mb-1">
                       {service.title}
                     </h3>
-                    <p className="text-xs text-neutral-600 leading-relaxed font-normal">
+                    <p className="text-[11px] text-neutral-500 leading-relaxed font-normal">
                       {service.shortDesc}
                     </p>
                   </div>
 
-                  <div className="pt-4 mt-4 border-t border-neutral-100 flex items-center justify-between">
+                  <div className="pt-3 mt-3 border-t border-neutral-100 flex items-center justify-between">
                     <Link
                       href={`/contact?service=${encodeURIComponent(service.title)}`}
                       className="text-[11px] font-bold text-neutral-950 group-hover:text-[#9e7339] inline-flex items-center gap-1.5 transition-colors"
@@ -390,14 +390,14 @@ export default function HomePage() {
          ========================================================================= */}
       <section className="py-20 bg-white border-b border-neutral-200 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
-          <span className="text-[11px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-1.5">
+          <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-1">
             Portfolio Spread
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-neutral-950 tracking-tight">
-            Project Gallery <span className="font-editorial italic font-semibold">Showcase</span>
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-neutral-950 tracking-tight leading-none">
+            Project <span className="font-editorial italic font-semibold">Gallery</span>
           </h2>
-          <p className="text-xs sm:text-base text-neutral-600 mt-2 max-w-2xl mx-auto">
-            Browse our completed residential, commercial, interior, and exterior construction work.
+          <p className="text-xs text-neutral-500 mt-2 max-w-md mx-auto">
+            Completed residential, commercial, interior, and exterior work.
           </p>
         </div>
 
@@ -422,14 +422,14 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>
-              <span className="text-[11px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-1.5">
+              <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-1">
                 Testimonials
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-neutral-950 tracking-tight">
+              <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-neutral-950 tracking-tight leading-none">
                 Customer <span className="font-editorial italic font-semibold">Reviews</span>
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-600 mt-2 max-w-2xl">
-                Feedback from homeowners and commercial clients who trusted Elite Home with their construction projects.
+              <p className="text-xs text-neutral-500 mt-2 max-w-md">
+                Client feedback from residential and commercial projects.
               </p>
             </div>
 
@@ -493,15 +493,15 @@ export default function HomePage() {
           <div className="bg-[#0d0d0d] text-white rounded-[32px] p-8 sm:p-12 shadow-2xl relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8 border border-neutral-800">
             <div className="absolute top-0 right-0 w-80 h-80 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="max-w-2xl space-y-4 relative z-10 text-center lg:text-left">
-              <h2 className="font-display text-2xl sm:text-4xl font-light text-white tracking-tight leading-snug">
-                Get an Indicative Construction Cost Estimate &amp;{" "}
+            <div className="max-w-2xl space-y-3 relative z-10 text-center lg:text-left">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.12]">
+                Get a{" "}
                 <span className="font-editorial italic font-semibold text-amber-400">
                   Free Quotation
                 </span>
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-normal">
-                Enter your plot area, building type, floors, and requirements to calculate an indicative estimate and request a tailored quotation from Elite Home.
+              <p className="text-xs text-neutral-400 leading-relaxed font-normal max-w-lg">
+                Calculate an indicative construction estimate based on your plot area, building type, and floors.
               </p>
 
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-2 text-xs font-semibold text-neutral-300">

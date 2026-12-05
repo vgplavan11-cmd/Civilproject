@@ -116,11 +116,11 @@ export default function ProjectsPage() {
                 <Building2 className="w-3.5 h-3.5 text-amber-400" />
                 <span>Our Projects</span>
               </div>
-              <h1 className="font-display text-3xl sm:text-5xl font-light text-neutral-950 tracking-tight leading-[1.1]">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight leading-[1.08]">
                 Our Construction <span className="font-editorial italic font-semibold text-[#9e7339]">Projects</span>
               </h1>
-              <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed font-normal">
-                Explore Elite Home&apos;s residential buildings, commercial buildings, house renovations, and ongoing construction work.
+              <p className="text-xs text-slate-500 mt-2 leading-relaxed font-normal max-w-lg">
+                Residential buildings, commercial spaces, renovations, and ongoing work.
               </p>
             </div>
 
@@ -263,11 +263,11 @@ export default function ProjectsPage() {
                 <Camera className="w-4 h-4 text-amber-500" />
                 <span>Project Gallery</span>
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-light text-neutral-950 tracking-tight">
+              <h2 className="font-display text-3xl sm:text-5xl font-bold text-neutral-950 tracking-tight">
                 Site &amp; Architectural <span className="font-editorial italic font-semibold text-[#9e7339]">Photo Gallery</span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                Browse real construction, interior, exterior, and finishing work by Elite Home.
+              <p className="text-xs text-slate-500 mt-1">
+                Real construction, interior, exterior, and finishing work by Elite Home.
               </p>
             </div>
 

@@ -67,27 +67,27 @@ export const companyInfo = {
       id: "review-1",
       name: "M.S. Hall Management",
       location: "Madurai",
-      projectType: "Commercial & Hall Construction",
+      projectType: "Commercial Hall",
       feedback:
-        "Elite Home handled the complete construction with proper planning, clear communication, and clean finishing. Every stage was completed responsibly.",
+        "Clean finishing, clear communication, and reliable execution at every stage.",
       image: "/images/portfolio/ms-hall-plaque.jpg",
     },
     {
       id: "review-2",
       name: "Residential Homeowner",
       location: "Madurai",
-      projectType: "Duplex House & Interior Work",
+      projectType: "Duplex Residence",
       feedback:
-        "From structural framing to the modular kitchen, staircase, and bathroom finishes, the workmanship and attention to detail exceeded our expectations.",
+        "Great workmanship from structural framing through to the modular kitchen and interiors.",
       image: "/images/portfolio/duplex-staircase.jpg",
     },
     {
       id: "review-3",
       name: "Commercial Office Client",
       location: "Madurai",
-      projectType: "Office & Reception Interiors",
+      projectType: "Office Interiors",
       feedback:
-        "Reliable material management and professional execution. The reception, glass partitions, and lighting were delivered cleanly on our requirements.",
+        "Dependable material management and sleek reception and glass cabin finishing.",
       image: "/images/portfolio/office-reception.jpg",
     },
   ],

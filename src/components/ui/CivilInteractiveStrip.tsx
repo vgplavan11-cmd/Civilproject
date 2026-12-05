@@ -80,15 +80,15 @@ export default function CivilInteractiveStrip() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-[11px] font-display font-semibold uppercase tracking-[0.22em] text-amber-400 block mb-2">
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-amber-400 block mb-1.5">
             Our Standards
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight leading-snug">
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-white tracking-tight leading-none">
             Why Choose <span className="font-editorial italic font-semibold text-amber-400">Elite Home</span>?
           </h2>
-          <p className="text-xs sm:text-sm text-neutral-400 mt-3 leading-relaxed">
-            Every project is guided by quality workmanship, proper planning, reliable materials, and a commitment to customer satisfaction.
+          <p className="text-xs text-neutral-400 mt-3 leading-relaxed">
+            Quality workmanship, proper planning, and customer satisfaction.
           </p>
         </div>
 
@@ -118,12 +118,12 @@ export default function CivilInteractiveStrip() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-tight group-hover:text-neutral-100 transition-colors">
+                  <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug group-hover:text-neutral-100 transition-colors">
                     {item.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-xs text-neutral-400 mt-3 leading-relaxed font-normal">
+                  <p className="text-[11px] text-neutral-400 mt-2 leading-relaxed font-normal">
                     {item.desc}
                   </p>
                 </div>

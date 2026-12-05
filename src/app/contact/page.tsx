@@ -101,11 +101,11 @@ function ContactFormContent() {
               <Building2 className="w-3.5 h-3.5 text-amber-400" />
               <span>Contact Elite Home</span>
             </div>
-            <h1 className="font-display text-3xl sm:text-5xl font-light text-neutral-950 tracking-tight leading-[1.1]">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight leading-[1.08]">
               Get in Touch With <span className="font-editorial italic font-semibold text-[#9e7339]">Elite Home</span>
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed font-normal">
-              Share your location and construction requirements. Our team will connect with you to arrange a consultation, site visit, and quotation.
+            <p className="text-xs text-slate-500 mt-2 leading-relaxed font-normal max-w-lg">
+              Share your location and requirements to arrange a consultation and quotation.
             </p>
           </div>
 
