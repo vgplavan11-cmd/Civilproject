@@ -102,11 +102,11 @@ export default function ProjectsPage() {
   }, [galleryCategory]);
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-[#f7f6f3] min-h-screen">
       {/* =========================================================================
           1. UNIFIED VIEWPORT-FITTED HERO, FILTER & PROJECTS GRID
          ========================================================================= */}
-      <section className="bg-slate-50 border-b border-slate-200 pt-28 sm:pt-32 pb-14 sm:pb-16 relative overflow-hidden">
+      <section className="bg-[#f7f6f3] border-b border-neutral-200 pt-28 sm:pt-32 pb-14 sm:pb-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Header & Filter Bar */}
@@ -187,7 +187,7 @@ export default function ProjectsPage() {
                   <Link
                     key={project.id}
                     href={`/projects/${project.id}`}
-                    className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md hover:border-neutral-900 transition-all duration-300 flex flex-col group"
+                    className="bg-white rounded-3xl border border-neutral-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-neutral-900 transition-all duration-300 flex flex-col group"
                   >
                     {/* Project Photo */}
                     <div className="relative aspect-[16/10] bg-slate-100 border-b border-slate-100 overflow-hidden">

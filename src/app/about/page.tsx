@@ -50,11 +50,11 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-[#f7f6f3] min-h-screen">
       {/* =========================================================================
           1. PAGE HERO (Viewport-Fitted 2-Column Split)
          ========================================================================= */}
-      <section className="relative min-h-[88vh] sm:min-h-[92vh] bg-slate-50 border-b border-slate-200 flex flex-col justify-center overflow-hidden pt-28 sm:pt-32 pb-14 sm:pb-16">
+      <section className="relative min-h-[88vh] sm:min-h-[92vh] bg-[#f7f6f3] border-b border-neutral-200 flex flex-col justify-center overflow-hidden pt-28 sm:pt-32 pb-14 sm:pb-16">
         <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -65,9 +65,9 @@ export default function AboutPage() {
                 <span>About Elite Home</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-[1.12]">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-neutral-950 tracking-tight leading-[1.12]">
                 Building Spaces, <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-neutral-950 via-neutral-800 to-amber-700">
+                <span className="text-[#9e7339]">
                   Elevating Lives.
                 </span>
               </h1>
@@ -83,14 +83,14 @@ export default function AboutPage() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/projects"
-                  className="inline-flex items-center gap-2 bg-neutral-950 hover:bg-black text-white text-xs sm:text-sm font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-black/20 transition-all active:scale-95"
+                  className="inline-flex items-center gap-2 bg-neutral-950 hover:bg-black text-white text-xs sm:text-sm font-bold px-6 py-3.5 rounded-full shadow-lg shadow-black/20 transition-all active:scale-95"
                 >
                   <span>Explore Our Projects</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 bg-white hover:bg-neutral-100 text-neutral-950 text-xs sm:text-sm font-bold px-6 py-3.5 rounded-xl border border-neutral-300 shadow-xs transition-all active:scale-95"
+                  className="inline-flex items-center gap-2 bg-white hover:bg-neutral-100 text-neutral-950 text-xs sm:text-sm font-bold px-6 py-3.5 rounded-full border border-neutral-300 shadow-xs transition-all active:scale-95"
                 >
                   <span>Contact Us</span>
                 </Link>
