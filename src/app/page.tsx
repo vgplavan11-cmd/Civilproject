@@ -41,7 +41,7 @@ export default function HomePage() {
          ========================================================================= */}
       <section className="pt-20 sm:pt-24 pb-10 sm:pb-12 px-3 sm:px-6 lg:px-8">
         <div className="max-w-[1380px] mx-auto relative rounded-[28px] sm:rounded-[36px] overflow-hidden border border-neutral-200/80 shadow-2xl bg-white min-h-[82vh] sm:min-h-[85vh] flex flex-col justify-between">
-          {/* Full-Bleed Architectural Background Photo */}
+          {/* Full-Bleed Architectural Background Photo (Clear, No White Shade) */}
           <div className="absolute inset-0 z-0">
             <Image
               src="/images/portfolio/hall-exterior.jpg"
@@ -51,9 +51,7 @@ export default function HomePage() {
               priority
               className="object-cover object-center pointer-events-none"
             />
-            {/* Soft Directional Alabaster Gradient for Crisp Editorial Readability */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#faf9f6]/95 via-[#faf9f6]/82 to-transparent pointer-events-none" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-[#faf9f6]/45 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/30 to-black/15 pointer-events-none" />
           </div>
 
           {/* Main Hero Content Area */}
@@ -61,22 +59,22 @@ export default function HomePage() {
             <div className="max-w-2xl space-y-5 sm:space-y-6">
               {/* Spaced Architectural Eyebrow */}
               <div className="flex items-center gap-3">
-                <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.22em] text-neutral-600">
+                <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.22em] text-neutral-200 drop-shadow-xs">
                   ELITE HOME &bull; CONSTRUCTION &amp; INTERIOR
                 </span>
-                <span className="hidden sm:inline-block w-12 h-px bg-neutral-400" />
+                <span className="hidden sm:inline-block w-12 h-px bg-white/60" />
               </div>
 
               {/* Editorial Display Headline */}
-              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.03em] leading-[1.04] text-neutral-950">
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.03em] leading-[1.04] text-white drop-shadow-sm">
                 Building Spaces, <br />
-                <span className="font-editorial italic font-semibold text-[#9e7339]">
+                <span className="font-editorial italic font-semibold text-amber-400">
                   Elevating Lives.
                 </span>
               </h1>
 
               {/* Concise Description */}
-              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-lg font-normal">
+              <p className="text-xs sm:text-sm text-neutral-100 leading-relaxed max-w-lg font-normal drop-shadow-xs">
                 Construction solutions focused on quality workmanship, proper planning, reliable materials, and customer satisfaction—from initial planning to final handover.
               </p>
 
