@@ -97,10 +97,6 @@ function ContactFormContent() {
         <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mb-8 sm:mb-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-950 text-white text-[11px] font-semibold tracking-wide uppercase mb-3 shadow-xs">
-              <Building2 className="w-3.5 h-3.5 text-amber-400" />
-              <span>Contact Elite Home</span>
-            </div>
             <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-neutral-950 tracking-tight leading-[1.06]">
               Get in Touch With <span className="font-editorial italic font-semibold text-[#9e7339]">Elite Home</span>
             </h1>

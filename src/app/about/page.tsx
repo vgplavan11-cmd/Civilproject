@@ -60,11 +60,6 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column: About Elite Home */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-950 text-white text-[11px] font-semibold tracking-wide uppercase shadow-xs">
-                <HardHat className="w-3.5 h-3.5 text-amber-400" />
-                <span>About Elite Home</span>
-              </div>
-
               <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-neutral-950 tracking-tight leading-[1.06]">
                 Building Spaces, <br />
                 <span className="font-editorial italic font-semibold text-[#9e7339]">
