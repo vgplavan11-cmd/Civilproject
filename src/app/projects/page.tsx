@@ -1,116 +1,126 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { 
-  ArrowRight, 
-  Ruler, 
-  Filter, 
-  Building2, 
-  Home, 
-  Sparkles, 
-  X 
+import Image from "next/image";
+import {
+  Building2,
+  ArrowRight,
+  Calculator,
+  Filter,
+  X,
+  MapPin,
+  Camera,
 } from "lucide-react";
-import { houseProjects } from "@/data/projectsData";
+import { houseProjects, galleryPhotos } from "@/data/projectsData";
 
-type FilterType = "all" | "2bhk" | "3bhk" | "special" | "villa" | "commercial";
-
-interface FilterOption {
-  id: FilterType;
-  label: string;
-  icon?: React.ReactNode;
-  count: number;
-}
+type ProjectFilter =
+  | "all"
+  | "completed"
+  | "ongoing"
+  | "residential"
+  | "commercial"
+  | "renovation"
+  | "before-after";
 
 export default function ProjectsPage() {
-  const [activeFilter, setActiveFilter] = useState<FilterType>("all");
+  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
+  const [galleryCategory, setGalleryCategory] = useState<string>("All");
 
-  // Filter options with pre-calculated counts
-  const filterOptions: FilterOption[] = useMemo(() => [
-    { 
-      id: "all", 
-      label: "All Models", 
-      count: houseProjects.length 
-    },
-    { 
-      id: "2bhk", 
-      label: "2BHK Models", 
-      icon: <Home className="w-3.5 h-3.5" />,
-      count: houseProjects.filter(p => p.type === "2BHK").length 
-    },
-    { 
-      id: "3bhk", 
-      label: "3BHK Models", 
-      icon: <Home className="w-3.5 h-3.5" />,
-      count: houseProjects.filter(p => p.type === "3BHK").length 
-    },
-    { 
-      id: "special", 
-      label: "Special Models", 
-      icon: <Sparkles className="w-3.5 h-3.5" />,
-      count: houseProjects.filter(p => p.type === "Villa" || p.type === "Commercial" || p.id.includes("villa") || p.id.includes("commercial")).length 
-    },
-    { 
-      id: "villa", 
-      label: "Luxury Villa", 
-      icon: <Sparkles className="w-3.5 h-3.5" />,
-      count: houseProjects.filter(p => p.type === "Villa").length 
-    },
-    { 
-      id: "commercial", 
-      label: "Commercial", 
-      icon: <Building2 className="w-3.5 h-3.5" />,
-      count: houseProjects.filter(p => p.type === "Commercial").length 
-    },
-  ], []);
+  const filterOptions: {
+    id: ProjectFilter;
+    label: string;
+    count: number;
+  }[] = useMemo(
+    () => [
+      { id: "all", label: "All Projects", count: houseProjects.length },
+      {
+        id: "completed",
+        label: "Completed Projects",
+        count: houseProjects.filter((p) => p.status === "Completed").length,
+      },
+      {
+        id: "ongoing",
+        label: "Ongoing Projects",
+        count: houseProjects.filter((p) => p.status === "Ongoing").length,
+      },
+      {
+        id: "residential",
+        label: "Residential Buildings",
+        count: houseProjects.filter((p) => p.buildingType === "Residential Building").length,
+      },
+      {
+        id: "commercial",
+        label: "Commercial Buildings",
+        count: houseProjects.filter((p) => p.buildingType === "Commercial Building").length,
+      },
+      {
+        id: "renovation",
+        label: "House Renovations",
+        count: houseProjects.filter((p) => p.buildingType === "House Renovation").length,
+      },
+      {
+        id: "before-after",
+        label: "Before and After Projects",
+        count: houseProjects.filter(
+          (p) => p.buildingType === "Before & After" || p.buildingType === "House Renovation"
+        ).length,
+      },
+    ],
+    []
+  );
 
-  // Filtered catalog cards from houseProjects
-  const filteredHouseProjects = useMemo(() => {
+  const filteredProjects = useMemo(() => {
     if (activeFilter === "all") return houseProjects;
-    if (activeFilter === "2bhk") {
-      return houseProjects.filter(p => p.type === "2BHK");
-    }
-    if (activeFilter === "3bhk") {
-      return houseProjects.filter(p => p.type === "3BHK");
-    }
-    if (activeFilter === "special") {
-      return houseProjects.filter(p => p.type === "Villa" || p.type === "Commercial" || p.id.includes("villa") || p.id.includes("commercial"));
-    }
-    if (activeFilter === "villa") {
-      return houseProjects.filter(p => p.type === "Villa");
-    }
-    if (activeFilter === "commercial") {
-      return houseProjects.filter(p => p.type === "Commercial");
-    }
+    if (activeFilter === "completed") return houseProjects.filter((p) => p.status === "Completed");
+    if (activeFilter === "ongoing") return houseProjects.filter((p) => p.status === "Ongoing");
+    if (activeFilter === "residential")
+      return houseProjects.filter((p) => p.buildingType === "Residential Building");
+    if (activeFilter === "commercial")
+      return houseProjects.filter((p) => p.buildingType === "Commercial Building");
+    if (activeFilter === "renovation")
+      return houseProjects.filter((p) => p.buildingType === "House Renovation");
+    if (activeFilter === "before-after")
+      return houseProjects.filter(
+        (p) => p.buildingType === "Before & After" || p.buildingType === "House Renovation"
+      );
     return houseProjects;
   }, [activeFilter]);
 
   const activeLabel = useMemo(() => {
-    return filterOptions.find(f => f.id === activeFilter)?.label || "All Models";
+    return filterOptions.find((f) => f.id === activeFilter)?.label || "All Projects";
   }, [activeFilter, filterOptions]);
+
+  const galleryCategories = useMemo(() => {
+    const cats = Array.from(new Set(galleryPhotos.map((g) => g.category)));
+    return ["All", ...cats];
+  }, []);
+
+  const filteredGallery = useMemo(() => {
+    if (galleryCategory === "All") return galleryPhotos;
+    return galleryPhotos.filter((g) => g.category === galleryCategory);
+  }, [galleryCategory]);
 
   return (
     <div className="bg-white min-h-screen">
       {/* =========================================================================
-          1. UNIFIED VIEWPORT-FITTED HERO, FILTER & HOUSE MODEL GRID
+          1. UNIFIED VIEWPORT-FITTED HERO, FILTER & PROJECTS GRID
          ========================================================================= */}
       <section className="bg-slate-50 border-b border-slate-200 pt-28 sm:pt-32 pb-14 sm:pb-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
           {/* Header & Filter Bar */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-slate-200/90">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-950 text-white text-[11px] font-semibold tracking-wide uppercase mb-3 shadow-xs">
-                <Building2 className="w-3.5 h-3.5" />
-                <span>Architectural House Models</span>
+                <Building2 className="w-3.5 h-3.5 text-amber-400" />
+                <span>Our Projects</span>
               </div>
               <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-950 tracking-tight leading-[1.12]">
-                House Models &amp; Design Plans
+                Our Construction Projects
               </h1>
               <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed font-normal">
-                Explore our turnkey residential house models (2BHK, 3BHK, Luxury Villas &amp; Commercial) engineered with IS 456-compliant RCC framing and Vastu alignment.
+                Explore Elite Home&apos;s residential buildings, commercial buildings, house renovations, and ongoing construction work.
               </p>
             </div>
 
@@ -119,14 +129,16 @@ export default function ProjectsPage() {
               <div className="flex items-center justify-between sm:justify-start gap-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
                   <Filter className="w-3.5 h-3.5 text-neutral-950" />
-                  Filter by Type:
+                  Category:
                 </span>
                 {activeFilter !== "all" && (
                   <button
                     onClick={() => setActiveFilter("all")}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-900 bg-white border border-slate-300 hover:border-neutral-950 px-2.5 py-0.5 rounded-full transition-all cursor-pointer shadow-xs"
                   >
-                    <span>Reset: <strong>{activeLabel}</strong></span>
+                    <span>
+                      Reset: <strong>{activeLabel}</strong>
+                    </span>
                     <X className="w-3.5 h-3.5 text-slate-500 hover:text-black" />
                   </button>
                 )}
@@ -145,12 +157,11 @@ export default function ProjectsPage() {
                           : "bg-white text-slate-700 hover:text-neutral-950 hover:bg-slate-100 border border-slate-200"
                       }`}
                     >
-                      {option.icon && <span>{option.icon}</span>}
                       <span>{option.label}</span>
-                      <span 
+                      <span
                         className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
-                          isActive 
-                            ? "bg-neutral-800 text-neutral-100" 
+                          isActive
+                            ? "bg-neutral-800 text-amber-400"
                             : "bg-slate-100 text-slate-600 border border-slate-200"
                         }`}
                       >
@@ -162,52 +173,61 @@ export default function ProjectsPage() {
               </div>
 
               <div className="text-xs text-slate-500 font-medium">
-                Showing <span className="font-bold text-neutral-950">{filteredHouseProjects.length}</span> of {houseProjects.length} models
+                Showing <span className="font-bold text-neutral-950">{filteredProjects.length}</span> of{" "}
+                {houseProjects.length} projects
               </div>
             </div>
           </div>
 
-          {/* Clean House Model Boxes Grid - Positioned seamlessly in viewport */}
+          {/* Clean Project Boxes Grid */}
           <div className="mt-8">
-            {filteredHouseProjects.length > 0 ? (
+            {filteredProjects.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {filteredHouseProjects.map((project) => (
+                {filteredProjects.map((project) => (
                   <Link
                     key={project.id}
                     href={`/projects/${project.id}`}
                     className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md hover:border-neutral-900 transition-all duration-300 flex flex-col group"
                   >
-                    {/* Clean Blueprint View */}
-                    <div className="relative aspect-[16/10] bg-slate-50 border-b border-slate-100 flex items-center justify-center p-3 overflow-hidden">
+                    {/* Project Photo */}
+                    <div className="relative aspect-[16/10] bg-slate-100 border-b border-slate-100 overflow-hidden">
                       <Image
                         src={project.image}
                         alt={project.title}
                         fill
-                        className="object-contain p-2 group-hover:scale-105 transition-transform duration-300"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                      <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-neutral-950 text-white text-[10px] font-bold">
-                        {project.type}
+                      <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-neutral-950 text-white text-[10px] font-bold">
+                        {project.buildingType}
+                      </span>
+                      <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded bg-amber-400 text-neutral-950 text-[10px] font-bold">
+                        {project.status}
                       </span>
                     </div>
 
-                    {/* Clean, Simple Info */}
+                    {/* Project Info */}
                     <div className="p-4 flex flex-col justify-between flex-1">
                       <div>
                         <h3 className="text-base font-black text-slate-950 tracking-tight group-hover:text-black">
                           {project.title}
                         </h3>
-                        <p className="text-xs text-slate-500 mt-1 font-medium">
-                          {project.builtUpArea} • {project.bedrooms} Beds, {project.bathrooms} Baths • {project.floors}
+                        <p className="text-[11px] text-slate-500 mt-1 font-medium flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-neutral-700 shrink-0" />
+                          <span>
+                            {project.location} &bull; {project.constructionArea}
+                          </span>
+                        </p>
+                        <p className="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                          {project.description}
                         </p>
                       </div>
 
                       <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                        <div>
-                          <span className="text-[10px] uppercase font-bold text-slate-400 block leading-tight">Turnkey Package</span>
-                          <span className="text-sm font-black text-slate-950">{project.baseCost.split("/")[0]}</span>
-                        </div>
+                        <span className="text-[11px] font-bold text-slate-700">
+                          Status: {project.status}
+                        </span>
                         <span className="inline-flex items-center gap-1.5 bg-neutral-950 text-white text-xs font-bold py-1.5 px-3 rounded-lg group-hover:bg-black transition-colors">
-                          <span>View Plan</span>
+                          <span>View Project</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </span>
                       </div>
@@ -218,116 +238,108 @@ export default function ProjectsPage() {
             ) : (
               <div className="text-center py-10 bg-white rounded-xl border border-dashed border-slate-300 p-6">
                 <Building2 className="w-8 h-8 text-slate-400 mx-auto mb-2" />
-                <h3 className="text-sm font-bold text-slate-900">No models match the selected filter</h3>
-                <p className="text-xs text-slate-500 mt-1">Please reset the filter to view all models.</p>
+                <h3 className="text-sm font-bold text-slate-900">No projects match the selected category</h3>
+                <p className="text-xs text-slate-500 mt-1">Please reset the filter to view all projects.</p>
                 <button
                   onClick={() => setActiveFilter("all")}
                   className="mt-3 px-3.5 py-1.5 rounded-lg bg-neutral-950 text-white text-xs font-bold hover:bg-black cursor-pointer"
                 >
-                  Reset to All Models
+                  Reset to All Projects
                 </button>
               </div>
             )}
           </div>
-
         </div>
       </section>
 
       {/* =========================================================================
-          3. TECHNICAL COMPARISON MATRIX SECTION
+          2. PROJECT PHOTO GALLERY
          ========================================================================= */}
       <section className="py-14 sm:py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-            <h2 className="text-xl sm:text-3xl font-black text-slate-950 tracking-tight">
-              Civil Specification Comparison Matrix
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2">
-              Compare structural engineering parameters and materials across standard 2BHK, 3BHK, and Villa models.
-            </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">
+                <Camera className="w-4 h-4 text-amber-500" />
+                <span>Project Gallery</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight">
+                Site &amp; Architectural Photo Gallery
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Browse real construction, interior, exterior, and finishing work by Elite Home.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {galleryCategories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setGalleryCategory(cat)}
+                  className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                    galleryCategory === cat
+                      ? "bg-neutral-950 text-white"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-slate-200 overflow-x-auto shadow-xs">
-            <table className="w-full text-left text-xs text-slate-700 min-w-[720px]">
-              <thead className="bg-[#0d0d0d] text-white font-bold uppercase text-[11px] tracking-wider">
-                <tr>
-                  <th className="py-3.5 px-4">Engineering Feature</th>
-                  <th className="py-3.5 px-4 text-neutral-300">2BHK Modern Model</th>
-                  <th className="py-3.5 px-4 text-neutral-300">3BHK Premium Model</th>
-                  <th className="py-3.5 px-4 text-neutral-300">Special Luxury Villa Model</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                <tr className="hover:bg-slate-50">
-                  <td className="py-3 px-4 font-bold text-slate-900">Super Built-Up Area</td>
-                  <td className="py-3 px-4 font-semibold text-neutral-950">1,140 Sq. Ft.</td>
-                  <td className="py-3 px-4 font-semibold text-neutral-950">1,680 Sq. Ft.</td>
-                  <td className="py-3 px-4 font-semibold text-neutral-950">3,150 Sq. Ft.</td>
-                </tr>
-                <tr className="hover:bg-slate-50">
-                  <td className="py-3 px-4 font-bold text-slate-900">Structural Foundation</td>
-                  <td className="py-3 px-4">Isolated RCC Footings (M25)</td>
-                  <td className="py-3 px-4">Raft cum Column Footing (M30)</td>
-                  <td className="py-3 px-4">Engineered Raft Foundation (M35)</td>
-                </tr>
-                <tr className="hover:bg-slate-50">
-                  <td className="py-3 px-4 font-bold text-slate-900">Reinforcement Steel</td>
-                  <td className="py-3 px-4">Fe550D High Ductility TMT</td>
-                  <td className="py-3 px-4">Fe550D Corrosion Resistant</td>
-                  <td className="py-3 px-4">Fe550D Epoxy Coated Option</td>
-                </tr>
-                <tr className="hover:bg-slate-50">
-                  <td className="py-3 px-4 font-bold text-slate-900">Masonry Material</td>
-                  <td className="py-3 px-4">8&quot; Solid Aerated Blocks</td>
-                  <td className="py-3 px-4">Wire-cut High Density Red Bricks</td>
-                  <td className="py-3 px-4">Thermal Porotherm + Exposed Brick</td>
-                </tr>
-                <tr className="hover:bg-slate-50">
-                  <td className="py-3 px-4 font-bold text-slate-900">Flooring Finish</td>
-                  <td className="py-3 px-4">800x800mm Vitrified Tiles</td>
-                  <td className="py-3 px-4">1200x800mm Nano-glazed</td>
-                  <td className="py-3 px-4">Imported Statuario Italian Marble</td>
-                </tr>
-                <tr className="hover:bg-slate-50">
-                  <td className="py-3 px-4 font-bold text-slate-900">Seismic Resilience</td>
-                  <td className="py-3 px-4">Zone-III IS 1893:2016</td>
-                  <td className="py-3 px-4">Zone-III IS 1893:2016</td>
-                  <td className="py-3 px-4">Zone-IV Enhanced SMRF</td>
-                </tr>
-                <tr className="hover:bg-slate-50">
-                  <td className="py-3 px-4 font-bold text-slate-900">Warranty Coverage</td>
-                  <td className="py-3 px-4 font-bold text-slate-900">10 Years Structural</td>
-                  <td className="py-3 px-4 font-bold text-slate-900">10 Years Structural</td>
-                  <td className="py-3 px-4 font-bold text-slate-900">15 Years Structural</td>
-                </tr>
-              </tbody>
-            </table>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {filteredGallery.map((photo, idx) => (
+              <div
+                key={idx}
+                className="group bg-slate-50 rounded-xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-all"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+                  <Image
+                    src={photo.src}
+                    alt={photo.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <div className="p-3">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 block">
+                    {photo.category}
+                  </span>
+                  <p className="text-xs font-bold text-slate-950 mt-0.5 truncate">{photo.title}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          4. CUSTOM CIVIL BLUEPRINTS CTA
+          3. CTA BANNER
          ========================================================================= */}
-      <section className="py-14 sm:py-16 bg-slate-50">
+      <section className="py-12 bg-slate-50">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <div className="p-6 sm:p-10 rounded-2xl border-2 border-dashed border-slate-300 bg-white shadow-xs">
-            <Ruler className="w-9 h-9 text-neutral-950 mx-auto mb-2.5" />
-            <h3 className="text-xl sm:text-2xl font-black text-slate-950">
-              Need a Custom Civil Blueprint for Your Plot?
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2 max-w-lg mx-auto">
-              Our structural engineers will analyze your site topography, soil bearing test, and municipal guidelines to draft a custom 2BHK, 3BHK, or multi-storey blueprint.
-            </p>
-            <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link
-                href="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-neutral-950 hover:bg-black text-white text-xs font-bold px-6 py-2.5 rounded-lg shadow-sm"
-              >
-                <span>Upload Plot Details / Request Custom Plan</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
+          <h3 className="text-xl sm:text-2xl font-black text-slate-950">
+            Planning a Residential or Commercial Construction Project?
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-600 mt-2">
+            Use our Online Quotation &amp; Cost Calculator or contact Elite Home for a site visit and tailored quotation.
+          </p>
+          <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link
+              href="/estimator"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-neutral-950 text-xs font-bold px-5 py-2.5 rounded-lg shadow-sm"
+            >
+              <Calculator className="w-4 h-4" />
+              <span>Get a Free Quotation</span>
+            </Link>
+            <Link
+              href="/contact"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-neutral-950 hover:bg-black text-white text-xs font-bold px-5 py-2.5 rounded-lg"
+            >
+              <span>Contact Us</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
       </section>

@@ -1,249 +1,377 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { 
-  Layers, 
-  Clock, 
-  ArrowRight, 
-  BarChart3, 
-  HardHat, 
-  Info
+import {
+  ArrowRight,
+  Info,
+  Download,
+  CheckCircle2,
+  Building2,
+  Layers,
 } from "lucide-react";
 
 export default function CostEstimator() {
-  const [modelType, setModelType] = useState<"2BHK" | "3BHK" | "Villa" | "Commercial">("2BHK");
-  const [area, setArea] = useState<number>(1200);
-  const [grade, setGrade] = useState<"standard" | "premium" | "luxury">("premium");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [location, setLocation] = useState("");
+  const [plotArea, setPlotArea] = useState<number>(1200);
+  const [buildingType, setBuildingType] = useState<
+    "Residential Building" | "Commercial Building" | "House Renovation" | "Duplex / Villa"
+  >("Residential Building");
+  const [floors, setFloors] = useState<"Ground Floor" | "G + 1" | "G + 2" | "G + 3">("G + 1");
+  const [bedrooms, setBedrooms] = useState<"1 BHK" | "2 BHK" | "3 BHK" | "4+ BHK" | "Commercial / Hall">("2 BHK");
+  const [budget, setBudget] = useState("");
+  const [requirements, setRequirements] = useState("");
 
-  // Rates per sq.ft based on grade
-  const rates = {
-    standard: 1850,
-    premium: 2250,
-    luxury: 2850
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const typeRates: Record<typeof buildingType, number> = {
+    "Residential Building": 2000,
+    "Commercial Building": 2200,
+    "House Renovation": 1400,
+    "Duplex / Villa": 2350,
   };
 
-  const currentRate = rates[grade];
-  const totalCost = area * currentRate;
+  const floorMultiplier: Record<typeof floors, number> = {
+    "Ground Floor": 1,
+    "G + 1": 1.8,
+    "G + 2": 2.6,
+    "G + 3": 3.4,
+  };
 
-  // Material estimates based on standard civil engineering thumb rules
-  // Steel: approx 4.0 - 4.5 kg / sq.ft => 0.0042 tonnes / sq.ft
-  const steelTonnes = ((area * 4.2) / 1000).toFixed(1);
-  // Cement: approx 0.40 - 0.45 bags / sq.ft
-  const cementBags = Math.round(area * 0.42);
-  // Sand / Aggregates: approx 1.8 - 2.1 cu.ft / sq.ft
-  const aggregatesCft = Math.round(area * 1.95);
+  const indicativeBuiltUp = Math.round(plotArea * floorMultiplier[floors]);
+  const indicativeEstimate = indicativeBuiltUp * typeRates[buildingType];
 
-  // Time estimate
-  const getDuration = () => {
-    if (area <= 1200) return "6 - 8 Months";
-    if (area <= 2000) return "8 - 10 Months";
-    if (area <= 3500) return "10 - 13 Months";
-    return "14 - 18 Months";
+  const handleRequestQuotation = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setErrorMsg(null);
+
+    try {
+      const notesSummary = [
+        `Building Type: ${buildingType}`,
+        `Plot Area: ${plotArea} Sq. Ft.`,
+        `Floors: ${floors}`,
+        `Bedrooms: ${bedrooms}`,
+        budget ? `Approx. Budget: ${budget}` : null,
+        `Indicative Estimate: ₹${indicativeEstimate.toLocaleString("en-IN")}`,
+        requirements ? `Requirements: ${requirements}` : null,
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone,
+          service: buildingType,
+          plotArea: `${plotArea} Sq. Ft. (${floors})`,
+          plotLocation: location || "Not Specified",
+          timeline: "Quotation Request",
+          notes: notesSummary,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "Unable to submit quotation request.");
+      }
+
+      setSubmittedRef(data.refId || "EH-QUOTE");
+    } catch (err: unknown) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : "Failed to submit quotation request. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleDownloadPdf = () => {
+    window.print();
   };
 
   return (
     <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-sm relative overflow-hidden">
-      {/* Decorative Blueprint Lines */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-grid-pattern opacity-60 pointer-events-none" />
 
       <div className="max-w-3xl mb-8 relative z-10">
         <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
-          Calculate Your Project &amp; Material Estimate
+          Online Quotation &amp; Cost Calculator
         </h3>
         <p className="text-sm text-slate-600 mt-2">
-          Get real-time indicative civil construction budget estimates based on built-up area, structural specifications, and materials compliance.
+          Enter your project details to view an indicative construction estimate, download a PDF summary, or request a tailored quotation from Elite Home.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 relative z-10">
-        {/* Controls Column */}
-        <div className="lg:col-span-7 space-y-6">
-          {/* Step 1: Select Model Typology */}
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-2">
-              1. Select Project Typology
-            </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {(
-                [
-                  { id: "2BHK", label: "2BHK Model", defaultArea: 1140 },
-                  { id: "3BHK", label: "3BHK Model", defaultArea: 1680 },
-                  { id: "Villa", label: "Luxury Villa", defaultArea: 2800 },
-                  { id: "Commercial", label: "Commercial", defaultArea: 4500 }
-                ] as const
-              ).map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    setModelType(item.id);
-                    setArea(item.defaultArea);
-                  }}
-                  className={`py-2.5 px-3 text-xs font-bold rounded-lg border transition-all text-center cursor-pointer ${
-                    modelType === item.id
-                      ? "bg-neutral-950 text-white border-neutral-950 shadow-sm"
-                      : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+      <form onSubmit={handleRequestQuotation} className="grid grid-cols-1 lg:grid-cols-12 gap-8 relative z-10">
+        {/* Left: Customer & Project Inputs */}
+        <div className="lg:col-span-7 space-y-5">
+          {/* Customer Details */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-800 mb-1.5">
+                Name *
+              </label>
+              <input
+                type="text"
+                required
+                placeholder="Your Full Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full px-3 py-2 text-xs font-medium text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-950"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-800 mb-1.5">
+                Mobile Number *
+              </label>
+              <input
+                type="tel"
+                required
+                placeholder="+91 98XXX XXXXX"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className="w-full px-3 py-2 text-xs font-medium text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-950"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-800 mb-1.5">
+                Project Location *
+              </label>
+              <input
+                type="text"
+                required
+                placeholder="City / Area"
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+                className="w-full px-3 py-2 text-xs font-medium text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-950"
+              />
             </div>
           </div>
 
-          {/* Step 2: Built-up Area Slider & Input */}
+          {/* Plot Area */}
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-800">
-                2. Built-Up Area (Sq. Ft.)
+              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-800">
+                Plot Area (Sq. Ft.)
               </label>
               <div className="flex items-center gap-2">
                 <input
                   type="number"
-                  min="600"
-                  max="15000"
-                  value={area}
-                  onChange={(e) => setArea(Math.max(500, Number(e.target.value) || 500))}
-                  className="w-28 px-3 py-1.5 text-sm font-bold text-slate-900 border border-slate-300 rounded-md text-right focus:outline-none focus:ring-2 focus:ring-neutral-950"
+                  min="400"
+                  max="20000"
+                  value={plotArea}
+                  onChange={(e) => setPlotArea(Math.max(400, Number(e.target.value) || 400))}
+                  className="w-28 px-3 py-1.5 text-xs font-bold text-slate-900 border border-slate-300 rounded-md text-right focus:outline-none focus:ring-2 focus:ring-neutral-950"
                 />
                 <span className="text-xs font-semibold text-slate-500">Sq. Ft.</span>
               </div>
             </div>
             <input
               type="range"
-              min="600"
+              min="400"
               max="6000"
               step="50"
-              value={area}
-              onChange={(e) => setArea(Number(e.target.value))}
+              value={plotArea}
+              onChange={(e) => setPlotArea(Number(e.target.value))}
               className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-neutral-950"
             />
             <div className="flex justify-between text-[11px] text-slate-400 mt-1">
-              <span>600 Sq.Ft (Compact)</span>
-              <span>2,000 Sq.Ft (Family)</span>
-              <span>6,000+ Sq.Ft (Estate)</span>
+              <span>400 Sq.Ft</span>
+              <span>2,000 Sq.Ft</span>
+              <span>6,000+ Sq.Ft</span>
             </div>
           </div>
 
-          {/* Step 3: Material & Finishing Grade */}
+          {/* Building Type */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-2">
-              3. Specification &amp; Material Grade
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-800 mb-2">
+              Building Type
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {(
                 [
-                  {
-                    id: "standard",
-                    title: "Standard IS-Code",
-                    sub: "Fe500 Steel + M20 Concrete",
-                    rate: rates.standard
-                  },
-                  {
-                    id: "premium",
-                    title: "Premium Engineering",
-                    sub: "Fe550D + Porotherm + Nano Tiles",
-                    rate: rates.premium
-                  },
-                  {
-                    id: "luxury",
-                    title: "Luxury Turnkey",
-                    sub: "Italian Marble + Smart Home",
-                    rate: rates.luxury
-                  }
+                  "Residential Building",
+                  "Commercial Building",
+                  "House Renovation",
+                  "Duplex / Villa",
                 ] as const
-              ).map((item) => (
+              ).map((type) => (
                 <button
-                  key={item.id}
+                  key={type}
                   type="button"
-                  onClick={() => setGrade(item.id)}
-                  className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
-                    grade === item.id
-                      ? "border-neutral-950 bg-neutral-100 ring-1 ring-neutral-950"
-                      : "border-slate-200 bg-white hover:border-slate-300"
+                  onClick={() => setBuildingType(type)}
+                  className={`py-2 px-2.5 text-[11px] font-bold rounded-lg border transition-all text-center cursor-pointer ${
+                    buildingType === type
+                      ? "bg-neutral-950 text-white border-neutral-950 shadow-sm"
+                      : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
                   }`}
                 >
-                  <p className="font-bold text-xs text-slate-900">{item.title}</p>
-                  <p className="text-[10px] text-slate-500 mt-0.5">{item.sub}</p>
-                  <p className="text-xs font-bold text-neutral-950 mt-2">
-                    ₹{item.rate.toLocaleString("en-IN")} / sq.ft
-                  </p>
+                  {type}
                 </button>
               ))}
             </div>
           </div>
+
+          {/* Floors & Bedrooms */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-800 mb-1.5">
+                Number of Floors
+              </label>
+              <select
+                value={floors}
+                onChange={(e) => setFloors(e.target.value as typeof floors)}
+                className="w-full px-3 py-2 text-xs font-semibold text-slate-900 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-neutral-950"
+              >
+                <option value="Ground Floor">Ground Floor</option>
+                <option value="G + 1">G + 1 (2 Floors)</option>
+                <option value="G + 2">G + 2 (3 Floors)</option>
+                <option value="G + 3">G + 3 (4 Floors)</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-800 mb-1.5">
+                Number of Bedrooms
+              </label>
+              <select
+                value={bedrooms}
+                onChange={(e) => setBedrooms(e.target.value as typeof bedrooms)}
+                className="w-full px-3 py-2 text-xs font-semibold text-slate-900 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-neutral-950"
+              >
+                <option value="1 BHK">1 Bedroom (1 BHK)</option>
+                <option value="2 BHK">2 Bedrooms (2 BHK)</option>
+                <option value="3 BHK">3 Bedrooms (3 BHK)</option>
+                <option value="4+ BHK">4+ Bedrooms</option>
+                <option value="Commercial / Hall">Commercial / Hall</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Approximate Budget & Construction Requirements */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-800 mb-1.5">
+                Approximate Budget
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. ₹35 Lakhs"
+                value={budget}
+                onChange={(e) => setBudget(e.target.value)}
+                className="w-full px-3 py-2 text-xs font-medium text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-950"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-800 mb-1.5">
+                Construction Requirements
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. Modular kitchen, car parking, interior woodwork..."
+                value={requirements}
+                onChange={(e) => setRequirements(e.target.value)}
+                className="w-full px-3 py-2 text-xs font-medium text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-950"
+              />
+            </div>
+          </div>
         </div>
 
-        {/* Results & Breakdown Card */}
+        {/* Right: Indicative Summary & Quotation Actions */}
         <div className="lg:col-span-5 bg-slate-50 rounded-xl p-6 border border-slate-200 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-slate-200">
               <span className="text-xs uppercase font-bold tracking-wider text-slate-500">
-                Indicative Project Cost
+                Indicative Estimate
+              </span>
+              <span className="text-[10px] font-bold bg-amber-400 text-neutral-950 px-2 py-0.5 rounded">
+                Subject to Site Visit
               </span>
             </div>
 
             <div className="my-4">
               <div className="text-3xl sm:text-4xl font-black text-slate-950">
-                ₹{totalCost.toLocaleString("en-IN")}
+                ₹{indicativeEstimate.toLocaleString("en-IN")}
               </div>
               <p className="text-xs text-slate-500 mt-1">
-                Estimated Turnkey Execution (Structure + Finishing + MEP)
+                Indicative price for ~{indicativeBuiltUp.toLocaleString("en-IN")} Sq. Ft. built-up area
               </p>
             </div>
 
-            {/* Civil Material Estimation Breakdown */}
             <div className="space-y-2.5 pt-2 pb-4 text-xs">
               <div className="flex justify-between items-center py-1.5 border-b border-slate-200/60">
                 <span className="text-slate-600 flex items-center gap-1.5">
+                  <Building2 className="w-3.5 h-3.5 text-neutral-950" />
+                  Building Type
+                </span>
+                <span className="font-bold text-slate-900">{buildingType}</span>
+              </div>
+
+              <div className="flex justify-between items-center py-1.5 border-b border-slate-200/60">
+                <span className="text-slate-600 flex items-center gap-1.5">
                   <Layers className="w-3.5 h-3.5 text-neutral-950" />
-                  Primary TMT Rebar (Fe550D)
+                  Floors &amp; Configuration
                 </span>
-                <span className="font-bold text-slate-900">{steelTonnes} Metric Tonnes</span>
-              </div>
-
-              <div className="flex justify-between items-center py-1.5 border-b border-slate-200/60">
-                <span className="text-slate-600 flex items-center gap-1.5">
-                  <HardHat className="w-3.5 h-3.5 text-neutral-950" />
-                  Cement (Grade 53 / 43)
-                </span>
-                <span className="font-bold text-slate-900">~{cementBags} Bags</span>
-              </div>
-
-              <div className="flex justify-between items-center py-1.5 border-b border-slate-200/60">
-                <span className="text-slate-600 flex items-center gap-1.5">
-                  <BarChart3 className="w-3.5 h-3.5 text-neutral-950" />
-                  Graded Aggregates &amp; M-Sand
-                </span>
-                <span className="font-bold text-slate-900">~{aggregatesCft} Cu. Ft.</span>
+                <span className="font-bold text-slate-900">{floors} &bull; {bedrooms}</span>
               </div>
 
               <div className="flex justify-between items-center py-1.5">
-                <span className="text-slate-600 flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-neutral-950" />
-                  Estimated Turnaround Time
-                </span>
-                <span className="font-bold text-neutral-950">{getDuration()}</span>
+                <span className="text-slate-600">Plot Area</span>
+                <span className="font-bold text-neutral-950">{plotArea.toLocaleString("en-IN")} Sq. Ft.</span>
               </div>
             </div>
+
+            {errorMsg && (
+              <div className="mb-3 p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs font-medium">
+                {errorMsg}
+              </div>
+            )}
+
+            {submittedRef && (
+              <div className="mb-3 p-3 rounded-lg bg-neutral-950 text-white text-xs flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>Quotation request received! Ref: <strong>{submittedRef}</strong></span>
+              </div>
+            )}
           </div>
 
-          <div className="pt-4 border-t border-slate-200">
-            <Link
-              href={`/contact?model=${encodeURIComponent(modelType)}&area=${area}&grade=${grade}`}
-              className="w-full flex items-center justify-center gap-2 bg-neutral-950 hover:bg-black text-white font-semibold py-3 px-4 rounded-lg shadow-sm text-sm transition-all"
+          <div className="pt-4 border-t border-slate-200 space-y-2.5">
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full flex items-center justify-center gap-2 bg-neutral-950 hover:bg-black disabled:opacity-60 text-white font-bold py-3 px-4 rounded-lg shadow-sm text-xs sm:text-sm transition-all cursor-pointer"
             >
-              <span>Get Detailed Bill of Quantities (BOQ)</span>
+              <span>{submitting ? "Sending Request..." : "REQUEST A QUOTATION"}</span>
               <ArrowRight className="w-4 h-4" />
-            </Link>
-            <p className="text-[10px] text-slate-400 text-center mt-2 flex items-center justify-center gap-1">
-              <Info className="w-3 h-3" />
-              Final estimate subject to geotechnical soil test &amp; site topography.
+            </button>
+
+            <button
+              type="button"
+              onClick={handleDownloadPdf}
+              className="w-full flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-neutral-950 font-bold py-2.5 px-4 rounded-lg border border-slate-300 text-xs transition-all cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Download Quotation as PDF</span>
+            </button>
+
+            <p className="text-[10px] text-slate-500 text-center mt-2 flex items-center justify-center gap-1 leading-snug">
+              <Info className="w-3 h-3 shrink-0" />
+              <span>Estimates shown are indicative prices, subject to final site inspection and quotation.</span>
             </p>
           </div>
         </div>
-      </div>
+      </form>
     </div>
   );
 }

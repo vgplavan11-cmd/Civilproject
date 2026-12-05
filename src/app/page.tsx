@@ -3,17 +3,18 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { 
-  Building2, 
-  HardHat, 
-  ShieldCheck, 
-  Ruler, 
-  CheckCircle2, 
-  ArrowRight, 
-  Award, 
+import {
+  ShieldCheck,
+  CheckCircle2,
+  ArrowRight,
+  Calculator,
   ChevronDown,
-  Compass,
-  Calculator
+  Phone,
+  Star,
+  MapPin,
+  ExternalLink,
+  Award,
+  Ruler,
 } from "lucide-react";
 import { civilServices } from "@/data/servicesData";
 import { companyInfo } from "@/data/companyData";
@@ -23,191 +24,139 @@ import CivilInteractiveStrip from "@/components/ui/CivilInteractiveStrip";
 import CivilLifecyclePipeline from "@/components/ui/CivilLifecyclePipeline";
 
 export default function HomePage() {
-  const pillars = [
-    {
-      title: "Mathematical Structural Rigor",
-      desc: "IS 456 & IS 1893 seismic load modeling for all columns and slabs.",
-      icon: Compass,
-      tag: "Code Compliant"
-    },
-    {
-      title: "100% Batch Concrete Testing",
-      desc: "7-day & 28-day compressive cube testing before formwork stripping.",
-      icon: Award,
-      tag: "IS 516 Testing"
-    },
-    {
-      title: "Fixed Itemized BOQ Guarantee",
-      desc: "Fixed BOQ locked before excavation with zero escalations.",
-      icon: Ruler,
-      tag: "Zero Escalations"
-    },
-    {
-      title: "Direct Founder Site Oversight",
-      desc: "Licensed civil founders inspect rebar, slump, and compaction daily.",
-      icon: HardHat,
-      tag: "Founder Supervised"
-    }
-  ];
-
   return (
     <div className="bg-white min-h-screen">
       {/* =========================================================================
-          1. HERO SECTION (Shipyon-style split layout & floating dock)
+          1. HERO SECTION
          ========================================================================= */}
       <section className="relative min-h-[92vh] sm:min-h-screen bg-white text-neutral-950 flex flex-col justify-center overflow-hidden pt-28 sm:pt-32 pb-16 sm:pb-20">
-        {/* Construction blueprint photographic background */}
+        {/* Background photograph */}
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/portfolio/hall-exterior.jpg"
-            alt="Elite Homes Civil Engineering & Construction"
+            alt="Elite Home Construction Project"
             fill
             sizes="100vw"
             priority
             className="object-cover object-center pointer-events-none"
           />
-          {/* Soft directional translucent white gradients ensuring perfect text readability while showing the construction image clearly */}
-          <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/70 to-white/30 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-transparent to-white pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-white/40 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/65 via-transparent to-white pointer-events-none" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            
-            {/* Left Column: Headline, Narrative, CTA buttons & Stats Strip */}
-            <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6 sm:space-y-7">
+            {/* Left Column: Headline, Narrative, Highlights & CTA buttons */}
+            <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
               {/* Main Headline */}
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.14] text-neutral-950">
-                Building Modern Homes With{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-neutral-950 via-neutral-800 to-neutral-700">
-                  Structural Precision
-                </span>{" "}
-                &amp; Integrity.
+                Building Spaces,{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-neutral-950 via-neutral-800 to-amber-700">
+                  Elevating Lives.
+                </span>
               </h1>
 
-              {/* Subtitle Narrative */}
+              {/* Description */}
               <p className="text-sm sm:text-base lg:text-lg text-neutral-700 leading-relaxed max-w-2xl font-medium">
-                Elite Homes delivers turnkey residential houses (2BHK, 3BHK, Custom Luxury Villas) across Madurai with direct founder site supervision, transparent milestone pricing, and IS 456-compliant RCC framing.
+                At Elite Home, we believe every building begins with a vision. We provide construction solutions focused on quality workmanship, proper planning, reliable materials and customer satisfaction. From the initial planning stage to the final handover, we aim to make every construction journey smooth and dependable.
               </p>
 
-              {/* Dual CTA Button Group */}
-              <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full sm:w-auto pt-1">
+              {/* Buttons: Explore Our Projects, Get a Free Quotation, Contact Us */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 w-full sm:w-auto pt-1">
                 <Link
                   href="/projects"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-neutral-950 hover:bg-black text-white font-bold text-sm px-7 py-3.5 rounded-xl shadow-lg shadow-black/25 active:scale-95 transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-neutral-950 hover:bg-black text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg shadow-black/25 active:scale-95 transition-all"
                 >
-                  <span>Explore House Models</span>
+                  <span>Explore Our Projects</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
                 <Link
                   href="/estimator"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-neutral-100 text-neutral-950 font-bold text-sm px-6 py-3.5 rounded-xl border border-neutral-300 shadow-md backdrop-blur-md transition-all active:scale-95"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-sm px-6 py-3.5 rounded-xl shadow-md transition-all active:scale-95"
                 >
                   <Calculator className="w-4 h-4 text-neutral-950" />
-                  <span>Civil Cost Estimator</span>
+                  <span>Get a Free Quotation</span>
+                </Link>
+
+                <Link
+                  href="/contact"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-neutral-100 text-neutral-950 font-bold text-sm px-6 py-3.5 rounded-xl border border-neutral-300 shadow-sm backdrop-blur-md transition-all active:scale-95"
+                >
+                  <Phone className="w-4 h-4 text-neutral-950" />
+                  <span>Contact Us</span>
                 </Link>
               </div>
 
-              {/* Glassmorphic Stats Strip */}
-              <div className="w-full pt-4">
-                <div className="bg-white/80 backdrop-blur-md border border-neutral-200/90 rounded-2xl grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200 overflow-hidden shadow-xl">
-                  <div className="p-3.5 sm:p-4 text-center">
-                    <div className="text-2xl sm:text-3xl font-black text-neutral-950 tracking-tight">
-                      {companyInfo.stats.yearsOfExcellence}
-                    </div>
-                    <p className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-neutral-600 mt-0.5">
-                      Civil Experience
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 sm:p-4 text-center">
-                    <div className="text-2xl sm:text-3xl font-black text-neutral-950 tracking-tight">
-                      {companyInfo.stats.completedProjects}
-                    </div>
-                    <p className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-neutral-600 mt-0.5">
-                      Homes &amp; Sites
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 sm:p-4 text-center">
-                    <div className="text-2xl sm:text-3xl font-black text-neutral-950 tracking-tight">
-                      {companyInfo.stats.squareFeetBuilt}
-                    </div>
-                    <p className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-neutral-600 mt-0.5">
-                      Sq. Ft. Built
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 sm:p-4 text-center">
-                    <div className="text-2xl sm:text-3xl font-black text-neutral-950 tracking-tight">
-                      {companyInfo.stats.clientSatisfactionRate}
-                    </div>
-                    <p className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-neutral-600 mt-0.5">
-                      Founder Oversight
-                    </p>
-                  </div>
+              {/* Highlights Strip */}
+              <div className="w-full pt-3">
+                <div className="bg-white/85 backdrop-blur-md border border-neutral-200/90 rounded-2xl p-3.5 sm:p-4 shadow-xl flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
+                  {companyInfo.highlights.map((item) => (
+                    <span
+                      key={item}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-50 border border-neutral-200 text-xs font-bold text-neutral-900"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                      <span>{item}</span>
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Floating Glassmorphic Engineering Docks */}
+            {/* Right Column: Floating Glassmorphic Highlights */}
             <div className="lg:col-span-5 flex flex-col justify-center items-center lg:items-end w-full space-y-4">
-              {/* Floating Card 1 */}
               <div className="w-full max-w-md bg-white/85 backdrop-blur-xl border border-white/80 rounded-2xl p-4 sm:p-5 shadow-xl flex items-center gap-4 hover:scale-[1.02] hover:bg-white/95 transition-all duration-300 anim-float-card-1">
-                <div className="w-12 h-12 rounded-xl bg-neutral-950 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <div className="w-12 h-12 rounded-xl bg-neutral-950 text-amber-400 flex items-center justify-center shrink-0 shadow-sm">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-black text-neutral-950">IS 456:2000 RCC Framing</span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-black text-neutral-950">Quality Construction</span>
                     <span className="text-[10px] font-mono font-bold text-neutral-900 bg-neutral-100 px-2 py-0.5 rounded border border-neutral-300">
-                      M25 Mix
+                      Supervised
                     </span>
                   </div>
                   <p className="text-xs text-neutral-600 mt-1 leading-snug">
-                    Ductile seismic reinforcement using primary Fe550D TMT rebar with 0mm plumb deviation.
+                    Focused on quality workmanship, proper planning, and clean execution at every stage.
                   </p>
                 </div>
               </div>
 
-              {/* Floating Card 2 */}
               <div className="w-full max-w-md bg-white/85 backdrop-blur-xl border border-white/80 rounded-2xl p-4 sm:p-5 shadow-xl flex items-center gap-4 hover:scale-[1.02] hover:bg-white/95 transition-all duration-300 lg:translate-x-3 anim-float-card-2">
-                <div className="w-12 h-12 rounded-xl bg-neutral-950 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <div className="w-12 h-12 rounded-xl bg-neutral-950 text-amber-400 flex items-center justify-center shrink-0 shadow-sm">
+                  <Ruler className="w-6 h-6" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-black text-neutral-950">Transparent Pricing</span>
+                    <span className="text-[10px] font-mono font-bold text-neutral-900 bg-neutral-100 px-2 py-0.5 rounded border border-neutral-300">
+                      Clear Quotes
+                    </span>
+                  </div>
+                  <p className="text-xs text-neutral-600 mt-1 leading-snug">
+                    Honest cost estimation and clear communication tailored to your requirements and budget.
+                  </p>
+                </div>
+              </div>
+
+              <div className="w-full max-w-md bg-white/85 backdrop-blur-xl border border-white/80 rounded-2xl p-4 sm:p-5 shadow-xl flex items-center gap-4 hover:scale-[1.02] hover:bg-white/95 transition-all duration-300 anim-float-card-3">
+                <div className="w-12 h-12 rounded-xl bg-neutral-950 text-amber-400 flex items-center justify-center shrink-0 shadow-sm">
                   <Award className="w-6 h-6" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-black text-neutral-950">100% In-House Lab Testing</span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-black text-neutral-950">Reliable Materials</span>
                     <span className="text-[10px] font-mono font-bold text-neutral-900 bg-neutral-100 px-2 py-0.5 rounded border border-neutral-300">
-                      IS 516
+                      Handover Ready
                     </span>
                   </div>
                   <p className="text-xs text-neutral-600 mt-1 leading-snug">
-                    150mm concrete cubes crushed at 7-day (67%) and 28-day (100%) target strength before stripping.
-                  </p>
-                </div>
-              </div>
-
-              {/* Floating Card 3 */}
-              <div className="w-full max-w-md bg-white/85 backdrop-blur-xl border border-white/80 rounded-2xl p-4 sm:p-5 shadow-xl flex items-center gap-4 hover:scale-[1.02] hover:bg-white/95 transition-all duration-300 anim-float-card-3">
-                <div className="w-12 h-12 rounded-xl bg-neutral-950 text-white flex items-center justify-center shrink-0 shadow-sm">
-                  <CheckCircle2 className="w-6 h-6" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-black text-neutral-950">10-Year Structural Warranty</span>
-                    <span className="text-[10px] font-mono font-bold text-neutral-900 bg-neutral-100 px-2 py-0.5 rounded border border-neutral-300">
-                      Zero Settle
-                    </span>
-                  </div>
-                  <p className="text-xs text-neutral-600 mt-1 leading-snug">
-                    Isolated footings &amp; raft foundations engineered to 185 kN/m² safe bearing soil capacity.
+                    Dependable construction materials and responsible execution from foundation to key handover.
                   </p>
                 </div>
               </div>
             </div>
-
           </div>
         </div>
 
@@ -219,50 +168,54 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          2. OUR CONSTRUCTION SERVICES SECTION (Shipyon category-card style)
+          2. OUR SERVICES (8 Dedicated Services with Real Photos)
          ========================================================================= */}
       <section className="py-20 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-14">
             <h2 className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight relative inline-block">
-              Our Construction Services
-              <span className="block w-24 h-1 bg-neutral-950 mx-auto mt-3 rounded-full" />
+              Our Services
+              <span className="block w-24 h-1 bg-amber-400 mx-auto mt-3 rounded-full" />
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-3 leading-relaxed">
-              Turnkey execution and structural precision across every phase of residential and commercial construction.
+              Comprehensive residential, commercial, renovation, and management solutions tailored to your vision.
             </p>
           </div>
 
-          {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {civilServices.map((service) => (
               <div
                 key={service.id}
-                className="group relative bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs hover:shadow-xl hover:border-neutral-950 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                className="group relative bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-xl hover:border-neutral-950 transition-all duration-300 flex flex-col justify-between"
               >
-                {/* Top Mars Black Line on Hover */}
-                <div className="absolute top-0 inset-x-0 h-1 bg-neutral-950 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-neutral-100 text-neutral-950 flex items-center justify-center mb-6 group-hover:bg-neutral-950 group-hover:text-white transition-colors duration-300">
-                    <Building2 className="w-6 h-6" />
-                  </div>
-
-                  <h3 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight leading-snug mb-3 group-hover:text-black transition-colors">
-                    {service.title}
-                  </h3>
-
-                  <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed font-normal mb-6">
-                    {service.shortDesc}
-                  </p>
+                <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-100">
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-neutral-950 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1.5">
-                    <span>Explore Specifications</span>
-                    <span className="text-xs">&rarr;</span>
-                  </span>
+                <div className="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-lg font-black text-slate-950 tracking-tight leading-snug mb-2 group-hover:text-black transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                      {service.shortDesc}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
+                    <Link
+                      href={`/contact?service=${encodeURIComponent(service.title)}`}
+                      className="text-[11px] font-bold text-neutral-950 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1.5"
+                    >
+                      <span>Request Service</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}
@@ -271,75 +224,26 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          3. THE PILLARS OF OUR CIVIL PROMISE (Shipyon vh-section 3D tilt cards)
-         ========================================================================= */}
-      <section className="py-20 bg-white border-b border-slate-200 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight relative inline-block">
-              The Pillars of Our Civil Promise
-              <span className="block w-20 h-1 bg-neutral-950 mx-auto mt-3 rounded-full" />
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-              Four fundamental commitments that govern every structural beam we cast and every residential home we construct.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {pillars.map((pillar, idx) => {
-              const IconComp = pillar.icon;
-              return (
-                <div
-                  key={idx}
-                  className="group relative bg-slate-50 hover:bg-white border border-slate-200 hover:border-neutral-950 rounded-2xl p-5 sm:p-6 shadow-xs hover:shadow-2xl transition-all duration-300 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-10 h-10 rounded-xl bg-neutral-100 text-neutral-950 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-neutral-950 group-hover:text-white transition-all duration-300 shadow-xs">
-                      <IconComp className="w-5 h-5" />
-                    </div>
-
-                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-neutral-800 bg-neutral-100 px-2 py-0.5 rounded border border-neutral-200">
-                      {pillar.tag}
-                    </span>
-
-                    <h3 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight leading-tight mt-3 mb-2">
-                      {pillar.title}
-                    </h3>
-
-                    <p className="text-[11px] text-slate-500 leading-relaxed font-normal">
-                      {pillar.desc}
-                    </p>
-                  </div>
-
-                  <div className="w-8 h-1 bg-slate-200 group-hover:w-full group-hover:bg-neutral-950 transition-all duration-500 rounded-full mt-5" />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          4. WHY CHOOSE ELITE HOMES (Shipyon Interactive WCU Strip & Transit Line)
+          3. WHY CHOOSE ELITE HOME?
          ========================================================================= */}
       <CivilInteractiveStrip />
 
       {/* =========================================================================
-          5. LIVE INTERACTIVE 3D DEMO SITES SHOWCASE (Journal Carousel)
+          4. PROJECT GALLERY SHOWCASE (Interactive Journal Carousel)
          ========================================================================= */}
       <section className="py-20 bg-white border-b border-slate-200 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight relative inline-block">
-            Demo Sites &amp; Architectural Showcases
-            <span className="block w-20 h-1 bg-neutral-950 mx-auto mt-3 rounded-full" />
+            Project Gallery Showcase
+            <span className="block w-20 h-1 bg-amber-400 mx-auto mt-3 rounded-full" />
           </h2>
           <p className="text-xs sm:text-base text-slate-600 mt-2 max-w-2xl mx-auto">
-            Drag, swipe, or flip through our live interactive architectural spreads and active Madurai site construction phases.
+            Browse our completed residential, commercial, interior, and exterior construction work.
           </p>
         </div>
 
         <div className="w-full relative px-1 sm:px-4">
-          <JournalSpreadCarousel 
+          <JournalSpreadCarousel
             spreads={CIVIL_JOURNAL_SPREADS}
             height="clamp(480px, 75vh, 680px)"
             autoPlay={4500}
@@ -348,38 +252,105 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          6. TURNKEY LIFECYCLE PIPELINE (Shipyon HWW 3D Tilt Capsules & Laser Rail)
+          5. OUR CONSTRUCTION PROCESS (8 Steps)
          ========================================================================= */}
       <CivilLifecyclePipeline />
 
       {/* =========================================================================
-          7. CIVIL ESTIMATOR SPOTLIGHT & CTA (Shipyon global-action-container)
+          6. CUSTOMER REVIEWS & TESTIMONIALS
+         ========================================================================= */}
+      <section className="py-20 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">
+                Customer Reviews
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-2 max-w-2xl">
+                Feedback from homeowners and commercial clients who trusted Elite Home with their construction projects.
+              </p>
+            </div>
+
+            <a
+              href={companyInfo.contact.googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-neutral-950 hover:bg-black text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs transition-all self-start sm:self-auto"
+            >
+              <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+              <span>View Google Reviews</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {companyInfo.testimonials.map((review) => (
+              <div
+                key={review.id}
+                className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between shadow-xs hover:shadow-md transition-all"
+              >
+                <div>
+                  <div className="flex items-center gap-1 text-amber-500 mb-3">
+                    {[1, 2, 3, 4, 5].map((s) => (
+                      <Star key={s} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    ))}
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
+                    &ldquo;{review.feedback}&rdquo;
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-slate-200 flex items-center gap-3">
+                  <div className="relative w-11 h-11 rounded-xl overflow-hidden border border-slate-200 shrink-0">
+                    <Image
+                      src={review.image}
+                      alt={review.name}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div>
+                    <p className="text-sm font-black text-slate-950">{review.name}</p>
+                    <p className="text-[11px] text-slate-500 flex items-center gap-1">
+                      <MapPin className="w-3 h-3 text-neutral-700" />
+                      <span>{review.location} &bull; {review.projectType}</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          7. QUOTATION ESTIMATOR SPOTLIGHT & CTA
          ========================================================================= */}
       <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-gradient-to-br from-[#0d0d0d] via-[#141414] to-[#1c1c1c] text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8 border border-neutral-800">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-neutral-700/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-0 right-0 w-80 h-80 bg-amber-400/5 rounded-full blur-3xl pointer-events-none" />
 
             <div className="max-w-2xl space-y-4 relative z-10 text-center lg:text-left">
               <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-snug">
-                Calculate Turnkey Civil Costs &amp; Raw Material Requirements
+                Get an Indicative Construction Cost Estimate &amp; Free Quotation
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-                Determine your construction budget, Fe550D TMT steel tonnage, cement bag counts, and project timelines with our dedicated engineering calculator based on IS 456-2000 standards.
+                Enter your plot area, building type, floors, and requirements to calculate an indicative estimate and request a tailored quotation from Elite Home.
               </p>
 
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 text-xs font-semibold text-slate-300">
                 <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-neutral-300" />
-                  Real-time Cost per Sq.Ft
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
+                  Plot Area &amp; Floor Estimate
                 </span>
                 <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-neutral-300" />
-                  Steel &amp; Cement Thumb Rules
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
+                  Downloadable PDF Quotation
                 </span>
                 <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-neutral-300" />
-                  Fixed-Price BOQ Guarantee
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
+                  Direct Site Inspection
                 </span>
               </div>
             </div>
@@ -387,17 +358,16 @@ export default function HomePage() {
             <div className="relative z-10 shrink-0 w-full sm:w-auto">
               <Link
                 href="/estimator"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-neutral-200 text-neutral-950 font-bold text-xs sm:text-sm px-8 py-4 rounded-xl shadow-lg shadow-black/40 active:scale-95 transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs sm:text-sm px-8 py-4 rounded-xl shadow-lg shadow-black/40 active:scale-95 transition-all"
               >
                 <Calculator className="w-4 h-4" />
-                <span>Launch Full Civil Estimator</span>
+                <span>Get a Free Quotation</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
         </div>
       </section>
-
     </div>
   );
 }

@@ -23,10 +23,10 @@ export default function TermsPage() {
             <span>Return to Home</span>
           </Link>
           <h1 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">
-            Civil Contract &amp; Structural Warranty Terms
+            Construction Service Terms
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-2">
-            Effective Date: November 2026 &bull; MSME Reg: {companyInfo.licenseNo}
+            {companyInfo.name} &bull; {companyInfo.tagline}
           </p>
         </div>
       </section>
@@ -37,60 +37,49 @@ export default function TermsPage() {
           <div>
             <h2 className="text-base sm:text-lg font-bold text-slate-950 mb-2 flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-neutral-950" />
-              1. 10-Year Structural Guarantee Terms
+              1. Project Scope &amp; Quotations
             </h2>
             <p>
-              Elite Homes warrants all RCC (Reinforced Cement Concrete) framed components—including isolated/raft foundation footings, plinth beams, columns, suspended roof slabs, and load-transferring lintels—against structural collapse, foundation settlement exceeding permissible IS 1904 limits, and catastrophic shear failure for a duration of ten (10) calendar years from the date of final project handover.
-            </p>
-            <p className="mt-2 text-slate-600">
-              This warranty requires that the owner does not undertake unauthorized structural demolitions, puncture main load-bearing RCC columns, or exceed the approved live load capacity (e.g. adding unapproved overhead water tanks or additional floors without Elite Homes structural engineering sanction).
+              All online estimates provided on our website are indicative prices, subject to final site inspection, measurements, and a formal written quotation agreed upon prior to construction.
             </p>
           </div>
 
           <div>
             <h2 className="text-base sm:text-lg font-bold text-slate-950 mb-2 flex items-center gap-2">
               <Hammer className="w-4 h-4 text-neutral-950" />
-              2. Milestone-Based Billing &amp; Work Verification
+              2. Stage-Wise Execution &amp; Communication
             </h2>
             <p>
-              All turnkey residential 2BHK, 3BHK, and villa contracts operate on stage-wise milestone billing. Payments are due only after the specified structural benchmark has been physically inspected by the assigned Site Engineer and certified against the approved Bill of Quantities (BOQ):
+              Construction work is executed in clear, planned stages—from site visit and foundation work through masonry, electrical, plumbing, finishing, and final inspection—with transparent communication throughout.
             </p>
-            <ul className="space-y-1.5 pl-4 list-disc text-slate-600 mt-2">
-              <li><strong className="text-slate-900">Milestone 1 (Mobilization &amp; Foundation):</strong> Excavation, PCC mud-mat, rebar cage footing, and stub columns.</li>
-              <li><strong className="text-slate-900">Milestone 2 (Plinth &amp; DPC):</strong> Plinth beam pour, earth backfilling, and damp-proof course sealing.</li>
-              <li><strong className="text-slate-900">Milestone 3 (Superstructure Casting):</strong> Column casting, beam-slab centering shuttering, and RMC monolithic pour.</li>
-              <li><strong className="text-slate-900">Milestone 4 (Brickwork &amp; MEP Rough-ins):</strong> Solid block/brick masonry, door frames, and concealed CPVC/electrical pipes.</li>
-              <li><strong className="text-slate-900">Milestone 5 (Plastering &amp; Waterproofing):</strong> Internal gypsum finish, external 2-coat plaster, and terrace waterproofing membrane.</li>
-              <li><strong className="text-slate-900">Milestone 6 (Finishing &amp; Handover):</strong> Tiles, electrical switchgear, sanitary fixtures, painting, and deep clean.</li>
-            </ul>
           </div>
 
           <div>
             <h2 className="text-base sm:text-lg font-bold text-slate-950 mb-2 flex items-center gap-2">
               <Layers className="w-4 h-4 text-neutral-950" />
-              3. Raw Material Authenticity &amp; Testing
+              3. Materials &amp; Workmanship
             </h2>
             <p>
-              Elite Homes commits to using only primary producer TMT steel rebars (Fe550D grade with batch test certificates) and fresh 53/43 grade cement. Cube compression test results (tested at 7 days and 28 days in our certified laboratory) are furnished to the client as part of the permanent structural dossier.
+              Elite Home focuses on reliable construction materials and supervised workmanship tailored to the customer&apos;s agreed specifications and budget.
             </p>
           </div>
 
           <div>
             <h2 className="text-base sm:text-lg font-bold text-slate-950 mb-2 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-neutral-950" />
-              4. Change Orders &amp; Customizations
+              4. Customizations &amp; Updates
             </h2>
             <p>
-              Any client-requested modifications to the architectural floor plans, electrical conduit points, or tile specifications after structural drawing approval will be documented via a formal Change Order (CO) specifying cost and timeline adjustments prior to execution.
+              Any requested changes to layouts, finishes, or scope during construction are discussed and documented transparently before execution.
             </p>
           </div>
 
           <div className="p-6 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
-            <h3 className="font-bold text-slate-900 text-sm">Tender &amp; Legal Inquiries</h3>
+            <h3 className="font-bold text-slate-900 text-sm">General &amp; Quotation Enquiries</h3>
             <p className="text-xs text-slate-600">
-              For contract clarifications or to request a sample standard Turnkey Construction Agreement, please write to{" "}
-              <a href={`mailto:${companyInfo.contact.projectEmail}`} className="text-neutral-950 font-semibold underline hover:text-black">
-                {companyInfo.contact.projectEmail}
+              For clarifications or quotation discussions, please write to{" "}
+              <a href={`mailto:${companyInfo.contact.email}`} className="text-neutral-950 font-semibold underline hover:text-black">
+                {companyInfo.contact.email}
               </a>.
             </p>
           </div>

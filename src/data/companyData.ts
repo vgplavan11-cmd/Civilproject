@@ -1,51 +1,94 @@
 export const companyInfo = {
-  name: "Elite Homes",
-  shortName: "Elite Homes",
+  name: "Elite Home",
+  shortName: "Elite Home",
   tagline: "Building Spaces, Elevating Lives.",
   logo: "/images/elite-homes-logo.jpg",
-  registration: "Registered Civil Engineering & Turnkey Constructions | MSME Certified | Madurai, Tamil Nadu",
-  licenseNo: "MSME-TN-MDU-2024-0842",
-  stats: {
-    yearsOfExcellence: "2+ Yrs",
-    completedProjects: "18+",
-    squareFeetBuilt: "35,000+",
-    activeSites: "4",
-    clientSatisfactionRate: "100%"
-  },
   contact: {
+    ownerName: "Founder & Project Lead",
     phone: "+91 98421 55678",
-    directPhone: "+91 (0452) 253 4567",
+    whatsapp: "919842155678",
+    whatsappDisplay: "+91 98421 55678",
     email: "contact@elitehomes.com",
-    projectEmail: "projects@elitehomes.com",
-    headOffice: "No. 42, 80 Feet Road, Anna Nagar",
-    city: "Madurai, Tamil Nadu - 625020",
-    hours: "Monday – Saturday: 8:30 AM – 7:30 PM",
-    siteVisits: "Sundays: By Prior Appointment"
+    location: "Madurai, Tamil Nadu",
+    address: "Madurai, Tamil Nadu",
+    hours: "Monday – Saturday: 9:00 AM – 7:00 PM",
+    siteVisits: "Site Visits: By Prior Appointment",
+    googleMapsUrl: "https://maps.google.com/?q=Madurai,Tamil+Nadu",
+    googleReviewsUrl: "https://www.google.com/search?q=Elite+Home+Construction+Reviews",
+    instagramUrl: "https://instagram.com",
+    facebookUrl: "https://facebook.com",
   },
-  standards: [
-    { title: "IS 456-2000 Code Compliant", description: "All structural concrete elements strictly follow standard benchmarks for compressive strength and slump durability." },
-    { title: "Direct Founder Site Supervision", description: "Founding civil engineers personally inspect every foundation footing, rebar binding, and concrete pour." },
-    { title: "Digital Milestone & Photo Logs", description: "Weekly photographic site progress reports, transparent itemized BOQ, and zero hidden escalations." },
-    { title: "10-Year Structural Integrity Warranty", description: "Legally backed guarantee on RCC framework, foundation stability, and exterior waterproofing." }
+  highlights: [
+    "Quality Construction",
+    "Transparent Pricing",
+    "Reliable Materials",
+    "Professional Workmanship",
+    "Customer Satisfaction",
   ],
-  leadership: [
+  whyChooseUs: [
     {
-      name: "Er. M. Senthil Kumar, B.E. (Civil)",
-      role: "Co-Founder & Lead Structural Engineer",
-      bio: "Passionate civil engineer dedicated to bringing modern structural modeling, seismic safety, and tech-driven efficiency to home construction in Madurai.",
-      education: "B.E. Civil Engineering"
+      num: "01",
+      title: "Quality-Focused Construction",
+      desc: "Consistent workmanship and attention to structural and finishing quality at every stage.",
     },
     {
-      name: "Ar. Priya Sundaram",
-      role: "Co-Founder & Head of Architectural Planning",
-      bio: "Specializes in contemporary residential architecture, optimal space utilization, natural ventilation, and modern Vastu-compliant layouts.",
-      education: "B.Arch, Council of Architecture (COA)"
+      num: "02",
+      title: "Proper Project Planning",
+      desc: "Structured scheduling, clear scope definition, and coordinated site execution.",
     },
     {
-      name: "Er. K. Ramesh, B.E. (Civil)",
-      role: "Co-Founder & Head of Site Operations",
-      bio: "Directly oversees day-to-day site execution, material testing (cement cube & rebar checks), and strict milestone timelines on every site.",
-      education: "B.E. Civil Engineering"
-    }
-  ]
+      num: "03",
+      title: "Transparent Communication",
+      desc: "Honest pricing, clear quotations, and regular progress updates throughout the build.",
+    },
+    {
+      num: "04",
+      title: "Reliable Material Management",
+      desc: "Sourcing dependable construction materials and maintaining proper site inventory.",
+    },
+    {
+      num: "05",
+      title: "Customer-Focused Approach",
+      desc: "Tailoring every design and execution step around your requirements and budget.",
+    },
+    {
+      num: "06",
+      title: "Attention to Construction Details",
+      desc: "Careful supervision across foundation, masonry, electrical, plumbing, and finishing.",
+    },
+    {
+      num: "07",
+      title: "Commitment to Customer Satisfaction",
+      desc: "Dedicated support from initial consultation through to final handover.",
+    },
+  ],
+  testimonials: [
+    {
+      id: "review-1",
+      name: "M.S. Hall Management",
+      location: "Madurai",
+      projectType: "Commercial & Hall Construction",
+      feedback:
+        "Elite Home handled the complete construction with proper planning, clear communication, and clean finishing. Every stage was completed responsibly.",
+      image: "/images/portfolio/ms-hall-plaque.jpg",
+    },
+    {
+      id: "review-2",
+      name: "Residential Homeowner",
+      location: "Madurai",
+      projectType: "Duplex House & Interior Work",
+      feedback:
+        "From structural framing to the modular kitchen, staircase, and bathroom finishes, the workmanship and attention to detail exceeded our expectations.",
+      image: "/images/portfolio/duplex-staircase.jpg",
+    },
+    {
+      id: "review-3",
+      name: "Commercial Office Client",
+      location: "Madurai",
+      projectType: "Office & Reception Interiors",
+      feedback:
+        "Reliable material management and professional execution. The reception, glass partitions, and lighting were delivered cleanly on our requirements.",
+      image: "/images/portfolio/office-reception.jpg",
+    },
+  ],
 };

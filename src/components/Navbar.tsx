@@ -80,7 +80,7 @@ export default function Navbar() {
 
               <div className="flex flex-col">
                 <span className="font-black text-lg sm:text-xl tracking-tight text-slate-950 font-sans group-hover:text-black transition-colors">
-                  ELITE HOMES
+                  ELITE HOME
                 </span>
                 <span className="hidden sm:inline-block text-[10px] uppercase tracking-wider text-slate-500 font-semibold -mt-0.5">
                   Building Spaces, Elevating Lives.

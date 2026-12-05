@@ -74,18 +74,18 @@ export default function PrivacyPage() {
               4. Document Storage &amp; CAD File Retention
             </h2>
             <p>
-              Approved architectural 2D blueprints, 3D renders, and structural Bar Bending Schedules (BBS) are archived in our encrypted engineering repository for a minimum of 10 years to support our 10-Year Structural Guarantee inspections and future vertical expansion audits.
+              Approved architectural plans and project records are stored securely to support ongoing project coordination and customer service.
             </p>
           </div>
 
           <div className="p-6 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
-            <h3 className="font-bold text-slate-900 text-sm">Have Questions Regarding Property Data?</h3>
+            <h3 className="font-bold text-slate-900 text-sm">Have Questions Regarding Your Data?</h3>
             <p className="text-xs text-slate-600">
-              Contact our Legal &amp; Compliance Officer at{" "}
+              Contact Elite Home at{" "}
               <a href={`mailto:${companyInfo.contact.email}`} className="text-neutral-950 font-semibold underline hover:text-black">
                 {companyInfo.contact.email}
               </a>{" "}
-              or visit our Engineering HQ at {companyInfo.contact.headOffice}.
+              or reach us at {companyInfo.contact.address}.
             </p>
           </div>
         </div>

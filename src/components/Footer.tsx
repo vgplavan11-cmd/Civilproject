@@ -26,28 +26,17 @@ export default function Footer() {
               </div>
               <div className="flex flex-col">
                 <span className="font-black text-2xl sm:text-3xl tracking-tight text-white font-sans group-hover:text-neutral-200 transition-colors">
-                  ELITE HOMES
+                  ELITE HOME
                 </span>
-                <span className="text-xs uppercase tracking-widest text-neutral-400 font-semibold -mt-0.5">
+                <span className="text-xs uppercase tracking-widest text-amber-400 font-semibold -mt-0.5">
                   Building Spaces, Elevating Lives.
                 </span>
               </div>
             </Link>
 
             <p className="text-sm sm:text-base text-neutral-400 leading-relaxed font-normal">
-              Engineering-first turnkey civil construction. Delivering residential house models (2BHK, 3BHK, Custom Luxury Villas) with direct founder site supervision, transparent BOQs, and IS 456-compliant RCC framing.
+              Providing reliable residential and commercial construction solutions focused on quality workmanship, proper planning, reliable materials, and customer satisfaction.
             </p>
-
-            <div className="space-y-1.5 pt-1 text-xs text-neutral-400 font-mono">
-              <div className="flex items-center gap-2">
-                <span className="text-neutral-500">MSME Reg:</span>
-                <span className="text-neutral-200 font-semibold">{companyInfo.licenseNo}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-neutral-500">BIS Compliance:</span>
-                <span className="text-neutral-200 font-semibold">IS 456:2000 &bull; IS 1893 &bull; IS 516</span>
-              </div>
-            </div>
           </div>
 
           {/* Column 2: Navigation Links (lg:col-span-2) */}
@@ -87,42 +76,42 @@ export default function Footer() {
           {/* Column 3: Construction Disciplines (lg:col-span-3) */}
           <div className="lg:col-span-3 space-y-4">
             <h4 className="text-sm font-mono font-bold uppercase tracking-wider text-white pb-2.5 border-b border-neutral-800">
-              Turnkey Execution
+              Our Services
             </h4>
             <ul className="space-y-3 text-sm text-neutral-400">
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
-                <span>2BHK &amp; 3BHK Turnkey Models</span>
+                <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <span>Residential Building Construction</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
-                <span>Custom Luxury Villa Construction</span>
+                <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <span>Commercial Building Construction</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
-                <span>Fe550D Seismic RCC Framing</span>
+                <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <span>House Renovation</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
-                <span>In-House Concrete Cube Testing</span>
+                <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <span>Interior &amp; Exterior Work</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
-                <span>Soil SBC Survey &amp; Sanction Plans</span>
+                <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <span>Project &amp; Material Management</span>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Contact & Madurai Headquarters (lg:col-span-3) */}
+          {/* Column 4: Contact */}
           <div className="lg:col-span-3 space-y-4">
             <h4 className="text-sm font-mono font-bold uppercase tracking-wider text-white pb-2.5 border-b border-neutral-800">
-              Madurai Civil Desk
+              Contact Elite Home
             </h4>
             <div className="space-y-3.5 text-sm text-neutral-400">
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-neutral-400 shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                 <span className="leading-snug text-neutral-300">
-                  No. 42, 80 Feet Road, Anna Nagar, Madurai, Tamil Nadu - 625020
+                  {companyInfo.contact.address}
                 </span>
               </div>
 
@@ -150,9 +139,9 @@ export default function Footer() {
             <div className="pt-2">
               <Link
                 href="/estimator"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-white hover:bg-neutral-200 text-neutral-950 font-bold text-sm px-5 py-3 rounded-xl transition-all shadow-md active:scale-95"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-sm px-5 py-3 rounded-xl transition-all shadow-md active:scale-95"
               >
-                <span>Calculate Your Site BOQ</span>
+                <span>Get a Free Quotation</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -162,17 +151,23 @@ export default function Footer() {
 
         {/* Bottom Sub-bar */}
         <div className="pt-10 flex flex-col sm:flex-row items-center justify-between gap-5 text-xs sm:text-sm text-neutral-400 text-center sm:text-left">
-          <p>© 2026 {companyInfo.name}. All rights reserved. Madurai, Tamil Nadu.</p>
+          <p>© 2026 {companyInfo.name}. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-6 text-xs sm:text-sm">
             <Link href="/privacy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
             <span className="text-neutral-700 hidden sm:inline">&bull;</span>
             <Link href="/terms" className="hover:text-white transition-colors">
-              Civil Contract Terms
+              Terms
             </Link>
             <span className="text-neutral-700 hidden sm:inline">&bull;</span>
-            <span className="text-neutral-400">10-Year Structural Integrity Warranty</span>
+            <a href={companyInfo.contact.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+              Instagram
+            </a>
+            <span className="text-neutral-700 hidden sm:inline">&bull;</span>
+            <a href={companyInfo.contact.facebookUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+              Facebook
+            </a>
           </div>
         </div>
       </div>
