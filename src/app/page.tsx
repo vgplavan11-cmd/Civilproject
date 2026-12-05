@@ -276,9 +276,9 @@ export default function HomePage() {
                 />
               </div>
               <div>
-                <h3 className="text-sm font-black text-neutral-950">Modular Kitchen &amp; Interiors</h3>
-                <p className="text-xs text-neutral-500 mt-0.5">
-                  Clean finishing, cabinetry, and thoughtful space planning.
+                <h3 className="text-lg sm:text-xl font-bold text-neutral-950 tracking-tight">Modular Kitchen &amp; Interiors</h3>
+                <p className="text-[11px] text-neutral-500 mt-1">
+                  Clean finishing and custom cabinetry.
                 </p>
               </div>
             </div>
@@ -293,9 +293,9 @@ export default function HomePage() {
                 />
               </div>
               <div>
-                <h3 className="text-sm font-black text-neutral-950">Residential Duplex Living</h3>
-                <p className="text-xs text-neutral-500 mt-0.5">
-                  Double-height spaces crafted with reliable materials and glass railings.
+                <h3 className="text-lg sm:text-xl font-bold text-neutral-950 tracking-tight">Residential Duplex Living</h3>
+                <p className="text-[11px] text-neutral-500 mt-1">
+                  Double-height spaces and glass railings.
                 </p>
               </div>
             </div>
@@ -310,9 +310,9 @@ export default function HomePage() {
                 />
               </div>
               <div>
-                <h3 className="text-sm font-black text-neutral-950">Courtyard &amp; Teak Joinery</h3>
-                <p className="text-xs text-neutral-500 mt-0.5">
-                  Seamless indoor-outdoor transitions and durable exterior finishes.
+                <h3 className="text-lg sm:text-xl font-bold text-neutral-950 tracking-tight">Courtyard &amp; Teak Joinery</h3>
+                <p className="text-[11px] text-neutral-500 mt-1">
+                  Seamless indoor-outdoor courtyard transitions.
                 </p>
               </div>
             </div>
@@ -330,7 +330,7 @@ export default function HomePage() {
               <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-1">
                 What We Deliver
               </span>
-              <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-neutral-950 tracking-tight leading-none">
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight leading-none">
                 Our <span className="font-editorial italic font-semibold">Services</span>
               </h2>
             </div>
@@ -356,7 +356,7 @@ export default function HomePage() {
 
                 <div className="p-4 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-neutral-950 tracking-tight leading-snug mb-1">
+                    <h3 className="text-lg sm:text-xl font-bold text-neutral-950 tracking-tight leading-snug mb-1.5">
                       {service.title}
                     </h3>
                     <p className="text-[11px] text-neutral-500 leading-relaxed font-normal">
@@ -393,7 +393,7 @@ export default function HomePage() {
           <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-1">
             Portfolio Spread
           </span>
-          <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-neutral-950 tracking-tight leading-none">
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight leading-none">
             Project <span className="font-editorial italic font-semibold">Gallery</span>
           </h2>
           <p className="text-xs text-neutral-500 mt-2 max-w-md mx-auto">
@@ -425,7 +425,7 @@ export default function HomePage() {
               <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-1">
                 Testimonials
               </span>
-              <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-neutral-950 tracking-tight leading-none">
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight leading-none">
                 Customer <span className="font-editorial italic font-semibold">Reviews</span>
               </h2>
               <p className="text-xs text-neutral-500 mt-2 max-w-md">

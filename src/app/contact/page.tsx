@@ -101,7 +101,7 @@ function ContactFormContent() {
               <Building2 className="w-3.5 h-3.5 text-amber-400" />
               <span>Contact Elite Home</span>
             </div>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight leading-[1.08]">
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-neutral-950 tracking-tight leading-[1.06]">
               Get in Touch With <span className="font-editorial italic font-semibold text-[#9e7339]">Elite Home</span>
             </h1>
             <p className="text-xs text-slate-500 mt-2 leading-relaxed font-normal max-w-lg">
@@ -395,8 +395,8 @@ function ContactFormContent() {
       <section className="py-16 bg-slate-50 border-t border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight">
-              Frequently Asked Questions
+            <h2 className="font-display text-3xl sm:text-5xl font-bold text-slate-950 tracking-tight">
+              Frequently Asked <span className="font-editorial italic font-semibold text-[#9e7339]">Questions</span>
             </h2>
           </div>
 

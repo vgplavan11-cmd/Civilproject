@@ -26,56 +26,56 @@ const CONSTRUCTION_PROCESS_STEPS: ProcessStep[] = [
     num: "01",
     stageName: "STEP 01",
     title: "Customer Consultation",
-    desc: "Understanding your vision, family or commercial needs, preferred design style, and budget.",
+    desc: "Understanding your vision, needs, and budget.",
     icon: MessageSquare,
   },
   {
     num: "02",
     stageName: "STEP 02",
-    title: "Site Visit and Requirements",
-    desc: "Inspecting the plot location, site measurements, road access, and specific construction requirements.",
+    title: "Site Visit & Requirements",
+    desc: "Inspecting plot measurements and site access.",
     icon: MapPin,
   },
   {
     num: "03",
     stageName: "STEP 03",
     title: "Planning and Design",
-    desc: "Developing functional floor plans, structural layouts, and elevation concepts aligned with your goals.",
+    desc: "Creating functional floor plans and elevations.",
     icon: PenTool,
   },
   {
     num: "04",
     stageName: "STEP 04",
-    title: "Cost Estimation and Quotation",
-    desc: "Preparing a clear, transparent quotation detailing scope, materials, and stage-wise costs.",
+    title: "Cost Estimation",
+    desc: "Clear quotation with stage-wise pricing.",
     icon: Calculator,
   },
   {
     num: "05",
     stageName: "STEP 05",
-    title: "Foundation and Structural Work",
-    desc: "Excavation, footing, plinth beam, column, and slab construction with reliable materials.",
+    title: "Foundation & Structure",
+    desc: "Excavation, footings, columns, and slabs.",
     icon: Layers,
   },
   {
     num: "06",
     stageName: "STEP 06",
     title: "Building Construction",
-    desc: "Brickwork, plastering, roofing, electrical conduits, and plumbing installations with supervised workmanship.",
+    desc: "Brickwork, plastering, electrical, and plumbing.",
     icon: Hammer,
   },
   {
     num: "07",
     stageName: "STEP 07",
-    title: "Finishing and Final Inspection",
-    desc: "Flooring, woodwork, painting, fixtures, and thorough quality checks across every room.",
+    title: "Finishing & Inspection",
+    desc: "Flooring, woodwork, painting, and final checks.",
     icon: CheckCircle,
   },
   {
     num: "08",
     stageName: "STEP 08",
     title: "Project Handover",
-    desc: "Final walkthrough and smooth key handover of your completed residential or commercial space.",
+    desc: "Final walkthrough and smooth key handover.",
     icon: Key,
   },
 ];
@@ -123,7 +123,7 @@ export default function CivilLifecyclePipeline() {
           <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-1.5">
             Step-By-Step Execution
           </span>
-          <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-neutral-950 tracking-tight leading-none">
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight leading-none">
             Our Construction <span className="font-editorial italic font-semibold text-[#9e7339]">Process</span>
           </h2>
           <p className="text-xs text-slate-500 mt-3 leading-relaxed">
@@ -195,7 +195,7 @@ export default function CivilLifecyclePipeline() {
                     </span>
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-bold text-slate-950 tracking-tight leading-snug mb-1.5">
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-950 tracking-tight leading-snug mb-1.5">
                     {phase.title}
                   </h3>
 

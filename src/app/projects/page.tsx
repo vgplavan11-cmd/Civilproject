@@ -116,7 +116,7 @@ export default function ProjectsPage() {
                 <Building2 className="w-3.5 h-3.5 text-amber-400" />
                 <span>Our Projects</span>
               </div>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight leading-[1.08]">
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-neutral-950 tracking-tight leading-[1.06]">
                 Our Construction <span className="font-editorial italic font-semibold text-[#9e7339]">Projects</span>
               </h1>
               <p className="text-xs text-slate-500 mt-2 leading-relaxed font-normal max-w-lg">
@@ -208,7 +208,7 @@ export default function ProjectsPage() {
                     {/* Project Info */}
                     <div className="p-4 flex flex-col justify-between flex-1">
                       <div>
-                        <h3 className="text-base font-black text-slate-950 tracking-tight group-hover:text-black">
+                        <h3 className="text-lg sm:text-xl font-bold text-slate-950 tracking-tight group-hover:text-black">
                           {project.title}
                         </h3>
                         <p className="text-[11px] text-slate-500 mt-1 font-medium flex items-center gap-1">
@@ -217,7 +217,7 @@ export default function ProjectsPage() {
                             {project.location} &bull; {project.constructionArea}
                           </span>
                         </p>
-                        <p className="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                        <p className="text-[11px] text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
                           {project.description}
                         </p>
                       </div>
@@ -263,7 +263,7 @@ export default function ProjectsPage() {
                 <Camera className="w-4 h-4 text-amber-500" />
                 <span>Project Gallery</span>
               </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-bold text-neutral-950 tracking-tight">
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight leading-none">
                 Site &amp; Architectural <span className="font-editorial italic font-semibold text-[#9e7339]">Photo Gallery</span>
               </h2>
               <p className="text-xs text-slate-500 mt-1">

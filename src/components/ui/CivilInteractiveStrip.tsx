@@ -18,7 +18,7 @@ const CIVIL_STRIP_ITEMS: StripItem[] = [
     num: "01",
     tag: "Workmanship",
     title: "Quality-Focused Construction",
-    desc: "Consistent workmanship and attention to structural and finishing quality at every stage.",
+    desc: "Consistent quality at every stage.",
     icon: ShieldCheck,
   },
   {
@@ -26,7 +26,7 @@ const CIVIL_STRIP_ITEMS: StripItem[] = [
     num: "02",
     tag: "Scheduling",
     title: "Proper Project Planning",
-    desc: "Structured scheduling, clear scope definition, and coordinated site execution.",
+    desc: "Structured schedules and site coordination.",
     icon: Calendar,
   },
   {
@@ -34,7 +34,7 @@ const CIVIL_STRIP_ITEMS: StripItem[] = [
     num: "03",
     tag: "Clarity",
     title: "Transparent Communication",
-    desc: "Honest pricing, clear quotations, and regular progress updates throughout the build.",
+    desc: "Clear quotations and regular updates.",
     icon: MessageSquare,
   },
   {
@@ -42,7 +42,7 @@ const CIVIL_STRIP_ITEMS: StripItem[] = [
     num: "04",
     tag: "Materials",
     title: "Reliable Material Management",
-    desc: "Sourcing dependable construction materials and maintaining proper site inventory.",
+    desc: "Dependable materials and site control.",
     icon: Package,
   },
   {
@@ -50,23 +50,23 @@ const CIVIL_STRIP_ITEMS: StripItem[] = [
     num: "05",
     tag: "Partnership",
     title: "Customer-Focused Approach",
-    desc: "Tailoring every design and execution step around your requirements and budget.",
+    desc: "Tailored to your needs and budget.",
     icon: Users,
   },
   {
     id: "attention-to-details",
     num: "06",
     tag: "Precision",
-    title: "Attention to Construction Details",
-    desc: "Careful supervision across foundation, masonry, electrical, plumbing, and finishing.",
+    title: "Attention to Details",
+    desc: "Careful supervision across every trade.",
     icon: SearchCheck,
   },
   {
     id: "customer-satisfaction",
     num: "07",
     tag: "Commitment",
-    title: "Commitment to Customer Satisfaction",
-    desc: "Dedicated support from initial consultation through to final handover.",
+    title: "Customer Satisfaction",
+    desc: "Dedicated support to final handover.",
     icon: HeartHandshake,
   },
 ];
@@ -84,7 +84,7 @@ export default function CivilInteractiveStrip() {
           <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-amber-400 block mb-1.5">
             Our Standards
           </span>
-          <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-white tracking-tight leading-none">
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-none">
             Why Choose <span className="font-editorial italic font-semibold text-amber-400">Elite Home</span>?
           </h2>
           <p className="text-xs text-neutral-400 mt-3 leading-relaxed">
@@ -118,7 +118,7 @@ export default function CivilInteractiveStrip() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug group-hover:text-neutral-100 transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug group-hover:text-neutral-100 transition-colors">
                     {item.title}
                   </h3>
 

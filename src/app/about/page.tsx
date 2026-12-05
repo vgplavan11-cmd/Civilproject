@@ -182,7 +182,7 @@ export default function AboutPage() {
             <span className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold block mb-2">
               Our Purpose
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight">
               Vision &amp; <span className="font-editorial italic font-semibold text-amber-400">Mission</span>
             </h2>
           </div>
@@ -280,8 +280,8 @@ export default function AboutPage() {
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-neutral-500 block mb-2">
               Our Commitment
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-slate-950 tracking-tight">
-              Built on Trust &amp; Transparency
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-950 tracking-tight">
+              Built on <span className="font-editorial italic font-semibold text-[#9e7339]">Trust</span> &amp; Transparency
             </h2>
             <p className="text-xs text-slate-500 mt-2">
               Understanding each customer&apos;s requirements, budget, and expectations.
@@ -306,10 +306,10 @@ export default function AboutPage() {
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-slate-950 mb-2">
+                    <h3 className="text-xl font-bold text-slate-950 mb-1.5">
                       {val.title}
                     </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                    <p className="text-[11px] text-slate-500 leading-relaxed font-normal">
                       {val.desc}
                     </p>
                   </div>
@@ -330,7 +330,7 @@ export default function AboutPage() {
          ========================================================================= */}
       <section className="py-16 bg-white border-b border-slate-200 text-center">
         <div className="max-w-3xl mx-auto px-4">
-          <h3 className="text-2xl sm:text-3xl font-black text-slate-950">
+          <h3 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 tracking-tight">
             Start Your Construction Journey With Elite Home
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 mt-2">

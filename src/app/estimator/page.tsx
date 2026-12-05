@@ -23,7 +23,7 @@ export default function EstimatorPage() {
               <Ruler className="w-3.5 h-3.5 text-amber-400" />
               <span>Free Quotation &amp; Cost Estimate</span>
             </div>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight leading-[1.08]">
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-neutral-950 tracking-tight leading-[1.06]">
               Online Quotation &amp; <span className="font-editorial italic font-semibold text-[#9e7339]">Cost Calculator</span>
             </h1>
             <p className="text-xs text-slate-500 mt-2 leading-relaxed font-normal max-w-lg">
@@ -39,11 +39,11 @@ export default function EstimatorPage() {
       <section className="py-16 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight">
-              Stage-Wise Construction Planning
+            <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-slate-950 tracking-tight leading-none">
+              Stage-Wise <span className="font-editorial italic font-semibold text-[#9e7339]">Planning</span>
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2">
-              Every project executed by Elite Home follows proper planning, reliable materials, and transparent communication across every stage.
+            <p className="text-xs text-slate-500 mt-3">
+              Proper planning, reliable materials, and transparent communication at every stage.
             </p>
           </div>
 
