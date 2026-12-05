@@ -25,10 +25,10 @@ export default function Footer() {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-black text-2xl sm:text-3xl tracking-tight text-white font-sans group-hover:text-neutral-200 transition-colors">
+                <span className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-white group-hover:text-neutral-200 transition-colors">
                   ELITE HOME
                 </span>
-                <span className="text-xs uppercase tracking-widest text-amber-400 font-semibold -mt-0.5">
+                <span className="text-[11px] font-display uppercase tracking-[0.2em] text-amber-400 font-semibold -mt-0.5">
                   Building Spaces, Elevating Lives.
                 </span>
               </div>

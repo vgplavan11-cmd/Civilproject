@@ -23,8 +23,8 @@ export default function EstimatorPage() {
               <Ruler className="w-3.5 h-3.5 text-amber-400" />
               <span>Free Quotation &amp; Cost Estimate</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-950 tracking-tight leading-[1.12]">
-              Online Quotation &amp; Cost Calculator
+            <h1 className="font-display text-3xl sm:text-5xl font-light text-neutral-950 tracking-tight leading-[1.1]">
+              Online Quotation &amp; <span className="font-editorial italic font-semibold text-[#9e7339]">Cost Calculator</span>
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed font-normal">
               Plan your residential or commercial build with transparent pricing. Estimates shown are indicative prices, subject to final site inspection and quotation.

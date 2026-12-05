@@ -81,8 +81,11 @@ export default function CivilInteractiveStrip() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-snug">
-            Why Choose Elite Home?
+          <span className="text-[11px] font-display font-semibold uppercase tracking-[0.22em] text-amber-400 block mb-2">
+            Our Standards
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight leading-snug">
+            Why Choose <span className="font-editorial italic font-semibold text-amber-400">Elite Home</span>?
           </h2>
           <p className="text-xs sm:text-sm text-neutral-400 mt-3 leading-relaxed">
             Every project is guided by quality workmanship, proper planning, reliable materials, and a commitment to customer satisfaction.

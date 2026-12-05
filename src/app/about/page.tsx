@@ -65,9 +65,9 @@ export default function AboutPage() {
                 <span>About Elite Home</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-neutral-950 tracking-tight leading-[1.12]">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light text-neutral-950 tracking-tight leading-[1.08]">
                 Building Spaces, <br />
-                <span className="text-[#9e7339]">
+                <span className="font-editorial italic font-semibold text-[#9e7339]">
                   Elevating Lives.
                 </span>
               </h1>
@@ -186,8 +186,8 @@ export default function AboutPage() {
             <span className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold block mb-2">
               Our Purpose
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-              Vision &amp; Mission
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight">
+              Vision &amp; <span className="font-editorial italic font-semibold text-amber-400">Mission</span>
             </h2>
           </div>
 

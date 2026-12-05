@@ -70,10 +70,10 @@ export default function Navbar() {
               </div>
 
               <div className="flex flex-col">
-                <span className="font-black text-base sm:text-lg tracking-tight text-neutral-950 font-sans leading-none">
+                <span className="font-display font-extrabold text-base sm:text-lg tracking-tight text-neutral-950 leading-none">
                   ELITE HOME
                 </span>
-                <span className="hidden sm:inline-block text-[9px] uppercase tracking-[0.18em] text-amber-700 font-bold mt-0.5">
+                <span className="hidden sm:inline-block text-[9px] font-display uppercase tracking-[0.2em] text-[#9e7339] font-bold mt-0.5">
                   Construction &bull; Interior
                 </span>
               </div>

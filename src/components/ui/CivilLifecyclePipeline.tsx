@@ -120,8 +120,11 @@ export default function CivilLifecyclePipeline() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight">
-            Our Construction Process
+          <span className="text-[11px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-2">
+            Step-By-Step Execution
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-neutral-950 tracking-tight leading-tight">
+            Our Construction <span className="font-editorial italic font-semibold text-[#9e7339]">Process</span>
           </h2>
           <p className="text-sm sm:text-base text-slate-600 mt-3.5 leading-relaxed">
             From your initial consultation to final project handover, every step is planned and supervised for a smooth, dependable construction journey.
