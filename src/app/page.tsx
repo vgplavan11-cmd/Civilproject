@@ -44,8 +44,8 @@ export default function HomePage() {
           {/* Full-Bleed Architectural Background Photo (Clear, No White Shade) */}
           <div className="absolute inset-0 z-0">
             <Image
-              src="/images/portfolio/hall-exterior.jpg"
-              alt="Elite Home Construction Project"
+              src="/images/portfolio/home-hero-elevation.jpg"
+              alt="Elite Home Residential Construction"
               fill
               sizes="100vw"
               priority
