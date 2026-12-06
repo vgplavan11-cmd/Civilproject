@@ -387,41 +387,72 @@ function ContactFormContent() {
         </div>
       </section>
 
-      {/* 2. FAQ Section */}
-      <section className="py-16 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-slate-950 tracking-tight">
-              Frequently Asked <span className="font-editorial italic font-semibold text-[#9e7339]">Questions</span>
+      {/* 2. FAQ Section (Black, Gold & Glassmorphism) */}
+      <section className="py-20 bg-[#0d0d0d] text-white border-t border-neutral-800 relative overflow-hidden">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-neutral-700/20 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-12">
+            <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-amber-400 block mb-2">
+              Quick Answers
+            </span>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+              Frequently Asked <span className="font-editorial italic font-semibold text-amber-400">Questions</span>
             </h2>
           </div>
 
-          <div className="space-y-3">
-            {faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-xl border border-slate-200 overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-xs sm:text-sm hover:bg-slate-50 transition-colors cursor-pointer"
+          <div className="space-y-3.5">
+            {faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={idx}
+                  className={`rounded-2xl backdrop-blur-xl border transition-all duration-300 overflow-hidden ${
+                    isOpen
+                      ? "bg-white/[0.08] border-amber-400/50 shadow-2xl"
+                      : "bg-white/[0.03] border-white/10 hover:bg-white/[0.06] hover:border-white/20"
+                  }`}
                 >
-                  <span>{faq.q}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${
-                      openFaq === idx ? "rotate-180 text-neutral-950" : ""
-                    }`}
-                  />
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                      <span
+                        className={`w-8 h-8 rounded-xl text-[11px] font-mono font-bold flex items-center justify-center shrink-0 transition-colors ${
+                          isOpen
+                            ? "bg-amber-400 text-neutral-950"
+                            : "bg-white/10 text-amber-400 border border-white/10"
+                        }`}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <span className="font-display font-bold text-white text-sm sm:text-base tracking-tight">
+                        {faq.q}
+                      </span>
+                    </div>
 
-                {openFaq === idx && (
-                  <div className="px-6 pb-5 pt-1 text-xs text-slate-600 leading-relaxed border-t border-slate-100">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            ))}
+                    <span
+                      className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 border transition-all duration-300 ${
+                        isOpen
+                          ? "bg-amber-400 text-neutral-950 border-amber-400 rotate-180"
+                          : "bg-white/5 text-neutral-300 border-white/15"
+                      }`}
+                    >
+                      <ChevronDown className="w-4 h-4" />
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-5 sm:px-6 pb-5 pt-3 ml-0 sm:ml-12 text-xs sm:text-[13px] text-neutral-300 leading-relaxed border-t border-white/10">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
