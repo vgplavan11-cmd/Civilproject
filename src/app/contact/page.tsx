@@ -408,7 +408,7 @@ function ContactFormContent() {
               return (
                 <div
                   key={idx}
-                  className={`rounded-2xl backdrop-blur-xl border transition-all duration-300 overflow-hidden ${
+                  className={`rounded-2xl backdrop-blur-md border transition-all duration-300 overflow-hidden ${
                     isOpen
                       ? "bg-white/85 border-[#c7a982] shadow-lg"
                       : "bg-white/55 border-[#e2d6c5] hover:bg-white/75 hover:border-[#cdb596]"

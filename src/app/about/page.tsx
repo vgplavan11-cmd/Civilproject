@@ -122,6 +122,7 @@ export default function AboutPage() {
                     src="/images/portfolio/duplex-staircase.jpg"
                     alt="Elite Home Residential Duplex Interior"
                     fill
+                    sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -136,6 +137,7 @@ export default function AboutPage() {
                       src="/images/portfolio/ms-hall-plaque.jpg"
                       alt="Elite Home Commercial Hall Construction"
                       fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
@@ -149,6 +151,7 @@ export default function AboutPage() {
                       src="/images/portfolio/courtyard-foyer.jpg"
                       alt="Elite Home Courtyard & Teak Finish"
                       fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />

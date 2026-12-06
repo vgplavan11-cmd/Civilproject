@@ -191,6 +191,7 @@ export default function ProjectsPage() {
                         src={project.image}
                         alt={project.title}
                         fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-neutral-950 text-white text-[10px] font-bold">
@@ -295,6 +296,7 @@ export default function ProjectsPage() {
                     src={photo.src}
                     alt={photo.title}
                     fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>

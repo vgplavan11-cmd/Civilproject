@@ -199,7 +199,7 @@ export default function CivilInvestmentStackingCards() {
                       src={phaseItem.image}
                       alt={phaseItem.title}
                       fill
-                      unoptimized
+                      sizes="(max-width: 768px) 100vw, 384px"
                       className="object-cover transition-transform duration-700 hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />

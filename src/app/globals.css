@@ -236,3 +236,9 @@ h1, h2, h3, .font-display {
   will-change: transform;
   transform: translateZ(0);
 }
+
+/* Skip off-screen layout & paint until scrolled near */
+section + section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}

@@ -174,7 +174,7 @@ export default function CivilLifecyclePipeline() {
                   setHoveredIdx(null);
                   handleMouseLeave(e);
                 }}
-                className={`group cursor-default bg-white/90 backdrop-blur-xl border rounded-3xl p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between shadow-lg ${
+                className={`group cursor-default bg-white/90 backdrop-blur-md border rounded-3xl p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between shadow-lg ${
                   isHovered
                     ? "border-neutral-950 bg-white shadow-2xl"
                     : "border-slate-200/90 hover:border-slate-400"

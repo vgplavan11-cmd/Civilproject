@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import {
   CheckCircle2,
   ArrowRight,
@@ -17,10 +18,20 @@ import {
 import { civilServices } from "@/data/servicesData";
 import { companyInfo } from "@/data/companyData";
 import { houseProjects } from "@/data/projectsData";
-import JournalSpreadCarousel from "@/components/ui/journal-spread-carousel";
 import { CIVIL_JOURNAL_SPREADS } from "@/data/journalData";
-import CivilInteractiveStrip from "@/components/ui/CivilInteractiveStrip";
-import CivilLifecyclePipeline from "@/components/ui/CivilLifecyclePipeline";
+
+const JournalSpreadCarousel = dynamic(
+  () => import("@/components/ui/journal-spread-carousel"),
+  { ssr: true }
+);
+const CivilInteractiveStrip = dynamic(
+  () => import("@/components/ui/CivilInteractiveStrip"),
+  { ssr: true }
+);
+const CivilLifecyclePipeline = dynamic(
+  () => import("@/components/ui/CivilLifecyclePipeline"),
+  { ssr: true }
+);
 
 export default function HomePage() {
   const [featuredIdx, setFeaturedIdx] = useState(0);
@@ -112,7 +123,7 @@ export default function HomePage() {
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-2">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
               {/* 1. Featured Project Switcher Card (Bottom-Left) */}
-              <div className="lg:col-span-5 bg-white/90 backdrop-blur-xl border border-white/80 rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-2xl flex items-center gap-3 sm:gap-4 min-w-0 anim-float-subtle-1">
+              <div className="lg:col-span-5 bg-white/90 backdrop-blur-md border border-white/80 rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-2xl flex items-center gap-3 sm:gap-4 min-w-0 anim-float-subtle-1">
                 <Link
                   href={`/projects/${featuredProject.id}`}
                   className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 border border-neutral-200 group"
@@ -121,6 +132,7 @@ export default function HomePage() {
                     src={featuredProject.image}
                     alt={featuredProject.title}
                     fill
+                    sizes="96px"
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </Link>
@@ -173,7 +185,7 @@ export default function HomePage() {
               </div>
 
               {/* 2. Key Highlights Bento Pill (Bottom-Center) */}
-              <div className="lg:col-span-4 bg-white/85 backdrop-blur-xl border border-white/80 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col justify-center anim-float-subtle-2">
+              <div className="lg:col-span-4 bg-white/85 backdrop-blur-md border border-white/80 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col justify-center anim-float-subtle-2">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500 mb-2.5 block">
                   Core Commitments
                 </span>
@@ -201,6 +213,7 @@ export default function HomePage() {
                       src="/images/portfolio/duplex-staircase.jpg"
                       alt="Elite Home"
                       fill
+                      sizes="40px"
                       className="object-cover"
                     />
                   </div>
@@ -268,6 +281,7 @@ export default function HomePage() {
                   src="/images/portfolio/kitchen-modular.jpg"
                   alt="Modular Kitchen & Interior Work"
                   fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -285,6 +299,7 @@ export default function HomePage() {
                   src="/images/portfolio/duplex-staircase.jpg"
                   alt="Duplex Residence & Staircase"
                   fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -302,6 +317,7 @@ export default function HomePage() {
                   src="/images/portfolio/courtyard-foyer.jpg"
                   alt="Courtyard & Teakwood Doors"
                   fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -346,6 +362,7 @@ export default function HomePage() {
                     src={service.image}
                     alt={service.title}
                     fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
@@ -464,6 +481,7 @@ export default function HomePage() {
                       src={review.image}
                       alt={review.name}
                       fill
+                      sizes="44px"
                       className="object-cover"
                     />
                   </div>

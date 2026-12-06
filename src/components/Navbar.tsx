@@ -48,7 +48,7 @@ export default function Navbar() {
         <div
           className={`rounded-full px-3 sm:px-5 py-2 transition-all duration-300 border ${
             isScrolled
-              ? "bg-white/95 backdrop-blur-xl border-neutral-200 shadow-xl"
+              ? "bg-white/95 backdrop-blur-md border-neutral-200 shadow-xl"
               : "bg-white/85 backdrop-blur-md border-white/80 shadow-md"
           }`}
         >
@@ -64,6 +64,7 @@ export default function Navbar() {
                   src="/images/elite-homes-logo.jpg"
                   alt="Elite Home Logo"
                   fill
+                  sizes="40px"
                   className="object-contain p-0.5"
                   priority
                 />
@@ -133,7 +134,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation Dropdown Card */}
         {isMobileOpen && (
-          <div className="lg:hidden mt-2 bg-white/95 backdrop-blur-xl rounded-3xl border border-neutral-200 shadow-2xl p-4 sm:p-5 flex flex-col gap-1.5">
+          <div className="lg:hidden mt-2 bg-white/95 backdrop-blur-md rounded-3xl border border-neutral-200 shadow-2xl p-4 sm:p-5 flex flex-col gap-1.5">
             {NAV_LINKS.map((link) => {
               const isActive =
                 link.href === "/"

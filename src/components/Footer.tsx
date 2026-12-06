@@ -21,6 +21,7 @@ export default function Footer() {
                   src="/images/elite-homes-logo.jpg"
                   alt="Elite Homes Logo"
                   fill
+                  sizes="56px"
                   className="object-contain p-1"
                 />
               </div>
