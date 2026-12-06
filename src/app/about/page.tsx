@@ -72,14 +72,14 @@ export default function AboutPage() {
             {/* Left Column: About Elite Home */}
             <div className="lg:col-span-6 space-y-6">
               <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.06] drop-shadow-sm">
-                Building Spaces, <br />
+                About <br />
                 <span className="font-editorial italic font-semibold text-amber-400">
-                  Elevating Lives.
+                  Elite Home.
                 </span>
               </h1>
 
               <p className="text-xs sm:text-sm text-neutral-100 leading-relaxed font-normal max-w-lg drop-shadow-xs">
-                Dedicated to reliable construction services and quality workmanship—focused on your requirements, budget, and lasting trust.
+                A construction business dedicated to reliable services, quality workmanship, and lasting relationships built on trust and transparency.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
