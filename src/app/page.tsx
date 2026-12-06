@@ -37,26 +37,25 @@ export default function HomePage() {
   return (
     <div className="bg-[#f7f6f3] min-h-screen text-neutral-950">
       {/* =========================================================================
-          1. FRAMED ARCHITECTURAL HERO CANVAS (Inspired by Reference UI)
+          1. FULL-BLEED ARCHITECTURAL HERO SECTION
          ========================================================================= */}
-      <section className="pt-[4.75rem] sm:pt-[5.5rem] pb-4 sm:pb-6 px-3 sm:px-6 lg:px-8">
-        <div className="max-w-[1380px] mx-auto relative rounded-[24px] sm:rounded-[34px] overflow-hidden border border-neutral-200/80 shadow-2xl bg-white min-h-[calc(100svh-5.75rem)] lg:min-h-[min(calc(100svh-6.5rem),820px)] flex flex-col justify-between">
-          {/* Full-Bleed Architectural Background Photo (Clear, No White Shade) */}
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="/images/portfolio/home-hero-elevation.jpg"
-              alt="Elite Home Residential Construction"
-              fill
-              sizes="100vw"
-              priority
-              className="object-cover object-center pointer-events-none"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/30 to-black/15 pointer-events-none" />
-          </div>
+      <section className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden pt-24 sm:pt-28 pb-6 sm:pb-8">
+        {/* Full-Bleed Architectural Background Photo covering 100% of the section */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/portfolio/home-hero-elevation.jpg"
+            alt="Elite Home Residential Construction"
+            fill
+            sizes="100vw"
+            priority
+            className="object-cover object-center pointer-events-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/30 to-black/15 pointer-events-none" />
+        </div>
 
-          {/* Main Hero Content Area */}
-          <div className="relative z-10 px-5 sm:px-10 lg:px-14 pt-8 sm:pt-12 pb-5 flex-1 flex flex-col justify-center">
-            <div className="max-w-2xl space-y-5 sm:space-y-6">
+        {/* Main Hero Content Area */}
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-6 flex-1 flex flex-col justify-center">
+          <div className="max-w-2xl space-y-5 sm:space-y-6">
               {/* Spaced Architectural Eyebrow */}
               <div className="flex items-center gap-3">
                 <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.22em] text-neutral-200 drop-shadow-xs">
@@ -109,9 +108,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Bottom Floating Bento Dock (Matching Reference Image 3) */}
-          <div className="relative z-10 px-4 sm:px-8 lg:px-10 pb-5 sm:pb-7">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+        {/* Bottom Floating Bento Dock */}
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-2">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
               {/* 1. Featured Project Switcher Card (Bottom-Left) */}
               <div className="lg:col-span-5 bg-white/90 backdrop-blur-xl border border-white/80 rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-2xl flex items-center gap-3 sm:gap-4 min-w-0 anim-float-subtle-1">
                 <Link
@@ -219,7 +218,6 @@ export default function HomePage() {
                   </p>
                 </div>
               </Link>
-            </div>
           </div>
         </div>
       </section>

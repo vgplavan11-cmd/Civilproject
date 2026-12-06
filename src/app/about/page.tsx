@@ -52,51 +52,62 @@ export default function AboutPage() {
   return (
     <div className="bg-[#f7f6f3] min-h-screen">
       {/* =========================================================================
-          1. PAGE HERO (Viewport-Fitted 2-Column Split)
+          1. PAGE HERO (Full-Bleed Background Image matching Home Page)
          ========================================================================= */}
-      <section className="relative min-h-[100svh] bg-[#f7f6f3] border-b border-neutral-200 flex flex-col justify-center overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-16">
-        <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
+      <section className="relative w-full min-h-[100svh] border-b border-neutral-200 flex flex-col justify-center overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-16">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/portfolio/home-hero-elevation.jpg"
+            alt="Elite Home Residential Construction"
+            fill
+            sizes="100vw"
+            priority
+            className="object-cover object-center pointer-events-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/40 to-black/25 pointer-events-none" />
+        </div>
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column: About Elite Home */}
             <div className="lg:col-span-6 space-y-6">
-              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-neutral-950 tracking-tight leading-[1.06]">
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.06] drop-shadow-sm">
                 Building Spaces, <br />
-                <span className="font-editorial italic font-semibold text-[#9e7339]">
+                <span className="font-editorial italic font-semibold text-amber-400">
                   Elevating Lives.
                 </span>
               </h1>
 
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-lg">
+              <p className="text-xs sm:text-sm text-neutral-100 leading-relaxed font-normal max-w-lg drop-shadow-xs">
                 Dedicated to reliable construction services and quality workmanship—focused on your requirements, budget, and lasting trust.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/projects"
-                  className="inline-flex items-center gap-2 bg-neutral-950 hover:bg-black text-white text-xs sm:text-sm font-bold px-6 py-3.5 rounded-full shadow-lg shadow-black/20 transition-all active:scale-95"
+                  className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-neutral-950 text-xs sm:text-sm font-bold px-6 py-3.5 rounded-full shadow-lg transition-all active:scale-95"
                 >
                   <span>Explore Our Projects</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 bg-white hover:bg-neutral-100 text-neutral-950 text-xs sm:text-sm font-bold px-6 py-3.5 rounded-full border border-neutral-300 shadow-xs transition-all active:scale-95"
+                  className="inline-flex items-center gap-2 bg-white/90 hover:bg-white text-neutral-950 text-xs sm:text-sm font-bold px-6 py-3.5 rounded-full border border-white/80 shadow-xs backdrop-blur-md transition-all active:scale-95"
                 >
                   <span>Contact Us</span>
                 </Link>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-4 border-t border-slate-200">
-                <div className="p-2.5 sm:p-3 bg-white rounded-xl border border-slate-200 shadow-xs">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-4 border-t border-white/20">
+                <div className="p-2.5 sm:p-3 bg-white/90 backdrop-blur-md rounded-xl border border-white/80 shadow-sm">
                   <span className="text-xs sm:text-sm font-black text-slate-950 block">Quality</span>
                   <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600">Workmanship</span>
                 </div>
-                <div className="p-2.5 sm:p-3 bg-white rounded-xl border border-slate-200 shadow-xs">
+                <div className="p-2.5 sm:p-3 bg-white/90 backdrop-blur-md rounded-xl border border-white/80 shadow-sm">
                   <span className="text-xs sm:text-sm font-black text-slate-950 block">Transparent</span>
                   <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600">Pricing</span>
                 </div>
-                <div className="p-2.5 sm:p-3 bg-white rounded-xl border border-slate-200 shadow-xs">
+                <div className="p-2.5 sm:p-3 bg-white/90 backdrop-blur-md rounded-xl border border-white/80 shadow-sm">
                   <span className="text-xs sm:text-sm font-black text-slate-950 block">Customer</span>
                   <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600">Satisfaction</span>
                 </div>
