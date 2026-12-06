@@ -130,27 +130,27 @@ const CIVIL_PHASES: CivilPhase[] = [
 export default function CivilInvestmentStackingCards() {
   return (
     <div className="w-full">
+      <div className="pb-6 text-center pointer-events-none select-none">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 shadow-sm text-xs font-bold text-slate-700">
+          <span>Scroll down to view construction stages</span>
+          <ChevronDown className="w-3.5 h-3.5 animate-bounce text-neutral-950" />
+        </div>
+      </div>
+
       <div className="relative">
         <StackingCards
           totalCards={CIVIL_PHASES.length}
           scaleMultiplier={0.025}
-          className="relative"
+          className="relative pb-6"
         >
-          <div className="sticky top-16 z-30 pb-6 text-center pointer-events-none select-none">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 shadow-sm text-xs font-bold text-slate-700 mb-1">
-              <span>Scroll down to view construction stages</span>
-              <ChevronDown className="w-3.5 h-3.5 animate-bounce text-neutral-950" />
-            </div>
-          </div>
-
           {CIVIL_PHASES.map((phaseItem, index) => {
             const IconComponent = phaseItem.icon;
             return (
               <StackingCardItem
                 key={index}
                 index={index}
-                className="mb-[25vh] sm:mb-[32vh] last:mb-12"
-                topPosition={`calc(clamp(76px, 9vh, 96px) + ${index * 10}px)`}
+                className="mb-[14vh] sm:mb-[18vh] last:mb-0"
+                topPosition={`calc(clamp(108px, 16vh, 148px) + ${index * 10}px)`}
               >
                 <div
                   className={cn(
