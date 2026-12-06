@@ -387,18 +387,18 @@ function ContactFormContent() {
         </div>
       </section>
 
-      {/* 2. FAQ Section (Black, Gold & Glassmorphism) */}
-      <section className="py-20 bg-[#0d0d0d] text-white border-t border-neutral-800 relative overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-neutral-700/20 rounded-full blur-3xl pointer-events-none" />
+      {/* 2. FAQ Section (Warm Skin-Tone Glassmorphism) */}
+      <section className="py-20 bg-[#f5efe6] text-neutral-950 border-t border-[#e5dacb] relative overflow-hidden">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#e6d5be]/50 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white/70 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12">
-            <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-amber-400 block mb-2">
+            <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-2">
               Quick Answers
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
-              Frequently Asked <span className="font-editorial italic font-semibold text-amber-400">Questions</span>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold text-neutral-950 tracking-tight">
+              Frequently Asked <span className="font-editorial italic font-semibold text-[#9e7339]">Questions</span>
             </h2>
           </div>
 
@@ -410,8 +410,8 @@ function ContactFormContent() {
                   key={idx}
                   className={`rounded-2xl backdrop-blur-xl border transition-all duration-300 overflow-hidden ${
                     isOpen
-                      ? "bg-white/[0.08] border-amber-400/50 shadow-2xl"
-                      : "bg-white/[0.03] border-white/10 hover:bg-white/[0.06] hover:border-white/20"
+                      ? "bg-white/85 border-[#c7a982] shadow-lg"
+                      : "bg-white/55 border-[#e2d6c5] hover:bg-white/75 hover:border-[#cdb596]"
                   }`}
                 >
                   <button
@@ -423,13 +423,13 @@ function ContactFormContent() {
                       <span
                         className={`w-8 h-8 rounded-xl text-[11px] font-mono font-bold flex items-center justify-center shrink-0 transition-colors ${
                           isOpen
-                            ? "bg-amber-400 text-neutral-950"
-                            : "bg-white/10 text-amber-400 border border-white/10"
+                            ? "bg-[#9e7339] text-white shadow-xs"
+                            : "bg-[#ede3d4] text-[#855e2b] border border-[#dfd1be]"
                         }`}
                       >
                         0{idx + 1}
                       </span>
-                      <span className="font-display font-bold text-white text-sm sm:text-base tracking-tight">
+                      <span className="font-display font-bold text-neutral-950 text-sm sm:text-base tracking-tight">
                         {faq.q}
                       </span>
                     </div>
@@ -437,8 +437,8 @@ function ContactFormContent() {
                     <span
                       className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 border transition-all duration-300 ${
                         isOpen
-                          ? "bg-amber-400 text-neutral-950 border-amber-400 rotate-180"
-                          : "bg-white/5 text-neutral-300 border-white/15"
+                          ? "bg-[#9e7339] text-white border-[#9e7339] rotate-180"
+                          : "bg-white/80 text-neutral-700 border-[#ddd0be]"
                       }`}
                     >
                       <ChevronDown className="w-4 h-4" />
@@ -446,7 +446,7 @@ function ContactFormContent() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 pt-3 ml-0 sm:ml-12 text-xs sm:text-[13px] text-neutral-300 leading-relaxed border-t border-white/10">
+                    <div className="px-5 sm:px-6 pb-5 pt-3 ml-0 sm:ml-12 text-xs sm:text-[13px] text-neutral-700 leading-relaxed border-t border-[#ebe0d1]">
                       {faq.a}
                     </div>
                   )}
