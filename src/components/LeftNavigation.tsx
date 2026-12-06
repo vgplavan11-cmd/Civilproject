@@ -190,10 +190,10 @@ export default function LeftNavigation() {
                   <div className="flex items-center gap-2.5">
                     <Phone className="w-4 h-4 text-neutral-950 shrink-0" />
                     <a 
-                      href="tel:+919842155678" 
+                      href="tel:+910000000000" 
                       className="font-bold text-slate-800 hover:text-black transition-colors"
                     >
-                      +91 98421 55678
+                      +91 00000 00000
                     </a>
                   </div>
                 </div>

@@ -5,9 +5,9 @@ export const companyInfo = {
   logo: "/images/elite-homes-logo.jpg",
   contact: {
     ownerName: "Founder & Project Lead",
-    phone: "+91 98421 55678",
-    whatsapp: "919842155678",
-    whatsappDisplay: "+91 98421 55678",
+    phone: "+91 00000 00000",
+    whatsapp: "910000000000",
+    whatsappDisplay: "+91 00000 00000",
     email: "contact@elitehomes.com",
     location: "Madurai, Tamil Nadu",
     address: "Madurai, Tamil Nadu",

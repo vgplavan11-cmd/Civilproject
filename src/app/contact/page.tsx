@@ -180,7 +180,7 @@ function ContactFormContent() {
                         <input
                           type="tel"
                           required
-                          placeholder="e.g. +91 98421 55678"
+                          placeholder="e.g. +91 00000 00000"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-neutral-950 bg-white text-slate-900 font-medium"

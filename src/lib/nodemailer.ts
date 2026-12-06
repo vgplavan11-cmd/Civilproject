@@ -217,7 +217,7 @@ export async function sendContactInquiry(data: ContactInquiryPayload) {
 
             <p>One of our registered civil structural engineers will review your site parameters and call you at <strong>${data.phone}</strong> within 24 business hours to arrange a complimentary plot level assessment and itemized Bill of Quantities (BOQ).</p>
 
-            <p>For urgent assistance, feel free to contact our direct engineering desk at <strong>+91 98421 23456</strong>.</p>
+            <p>For urgent assistance, feel free to contact our desk at <strong>+91 00000 00000</strong>.</p>
 
             <p style="margin-top: 24px;">Warm regards,<br /><strong>Civil Engineering Division</strong><br />Elite Homes, Madurai</p>
           </div>
