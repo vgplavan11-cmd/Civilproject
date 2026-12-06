@@ -93,7 +93,7 @@ function ContactFormContent() {
   return (
     <div className="bg-[#f7f6f3] min-h-screen">
       {/* 1. Viewport-Fitted Contact & Enquiry Hero */}
-      <section className="bg-[#f7f6f3] border-b border-neutral-200 pt-28 sm:pt-32 pb-14 sm:pb-16 relative overflow-hidden">
+      <section className="bg-[#f7f6f3] border-b border-neutral-200 pt-24 sm:pt-28 pb-12 sm:pb-14 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mb-8 sm:mb-10">

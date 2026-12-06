@@ -54,7 +54,7 @@ export default function AboutPage() {
       {/* =========================================================================
           1. PAGE HERO (Viewport-Fitted 2-Column Split)
          ========================================================================= */}
-      <section className="relative min-h-[88vh] sm:min-h-[92vh] bg-[#f7f6f3] border-b border-neutral-200 flex flex-col justify-center overflow-hidden pt-28 sm:pt-32 pb-14 sm:pb-16">
+      <section className="relative min-h-[100svh] bg-[#f7f6f3] border-b border-neutral-200 flex flex-col justify-center overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-16">
         <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -87,16 +87,16 @@ export default function AboutPage() {
                 </Link>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-200">
-                <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-4 border-t border-slate-200">
+                <div className="p-2.5 sm:p-3 bg-white rounded-xl border border-slate-200 shadow-xs">
                   <span className="text-xs sm:text-sm font-black text-slate-950 block">Quality</span>
                   <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600">Workmanship</span>
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs">
+                <div className="p-2.5 sm:p-3 bg-white rounded-xl border border-slate-200 shadow-xs">
                   <span className="text-xs sm:text-sm font-black text-slate-950 block">Transparent</span>
-                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600">Pricing &amp; Planning</span>
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600">Pricing</span>
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs">
+                <div className="p-2.5 sm:p-3 bg-white rounded-xl border border-slate-200 shadow-xs">
                   <span className="text-xs sm:text-sm font-black text-slate-950 block">Customer</span>
                   <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600">Satisfaction</span>
                 </div>
@@ -104,7 +104,7 @@ export default function AboutPage() {
             </div>
 
             {/* Right Column: Asymmetric Photographic Mosaic */}
-            <div className="lg:col-span-6 relative">
+            <div className="lg:col-span-6 relative pb-6 lg:pb-0">
               <div className="grid grid-cols-2 gap-4">
                 <div className="relative h-72 sm:h-80 md:h-96 rounded-2xl overflow-hidden border border-slate-200 shadow-xl group">
                   <Image

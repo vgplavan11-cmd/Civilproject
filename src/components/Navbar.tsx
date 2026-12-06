@@ -91,7 +91,7 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
+                    className={`px-3 xl:px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 ${
                       isActive
                         ? "text-white bg-neutral-950 shadow-xs"
                         : "text-neutral-700 hover:text-neutral-950 hover:bg-white/80"
@@ -107,7 +107,7 @@ export default function Navbar() {
             <div className="flex items-center gap-2">
               <Link
                 href="/estimator"
-                className="hidden lg:inline-flex items-center gap-2.5 bg-neutral-950 hover:bg-black text-white text-xs font-bold pl-4 pr-1.5 py-1.5 rounded-full shadow-sm transition-all active:scale-95"
+                className="hidden lg:inline-flex items-center gap-2 bg-neutral-950 hover:bg-black text-white text-xs font-bold pl-4 pr-1.5 py-1.5 rounded-full shadow-sm whitespace-nowrap shrink-0 transition-all active:scale-95"
               >
                 <span>Get a Quotation</span>
                 <span className="w-7 h-7 rounded-full bg-amber-400 text-neutral-950 flex items-center justify-center">

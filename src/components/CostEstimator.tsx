@@ -160,7 +160,7 @@ export default function CostEstimator() {
 
           {/* Plot Area */}
           <div>
-            <div className="flex justify-between items-center mb-2">
+            <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
               <label className="text-[11px] font-bold uppercase tracking-wider text-slate-800">
                 Plot Area (Sq. Ft.)
               </label>

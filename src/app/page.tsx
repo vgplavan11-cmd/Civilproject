@@ -39,8 +39,8 @@ export default function HomePage() {
       {/* =========================================================================
           1. FRAMED ARCHITECTURAL HERO CANVAS (Inspired by Reference UI)
          ========================================================================= */}
-      <section className="pt-20 sm:pt-24 pb-10 sm:pb-12 px-3 sm:px-6 lg:px-8">
-        <div className="max-w-[1380px] mx-auto relative rounded-[28px] sm:rounded-[36px] overflow-hidden border border-neutral-200/80 shadow-2xl bg-white min-h-[82vh] sm:min-h-[85vh] flex flex-col justify-between">
+      <section className="pt-[4.75rem] sm:pt-[5.5rem] pb-4 sm:pb-6 px-3 sm:px-6 lg:px-8">
+        <div className="max-w-[1380px] mx-auto relative rounded-[24px] sm:rounded-[34px] overflow-hidden border border-neutral-200/80 shadow-2xl bg-white min-h-[calc(100svh-5.75rem)] lg:min-h-[min(calc(100svh-6.5rem),820px)] flex flex-col justify-between">
           {/* Full-Bleed Architectural Background Photo (Clear, No White Shade) */}
           <div className="absolute inset-0 z-0">
             <Image
@@ -55,7 +55,7 @@ export default function HomePage() {
           </div>
 
           {/* Main Hero Content Area */}
-          <div className="relative z-10 px-6 sm:px-10 lg:px-14 pt-12 sm:pt-16 pb-8 flex-1 flex flex-col justify-center">
+          <div className="relative z-10 px-5 sm:px-10 lg:px-14 pt-8 sm:pt-12 pb-5 flex-1 flex flex-col justify-center">
             <div className="max-w-2xl space-y-5 sm:space-y-6">
               {/* Spaced Architectural Eyebrow */}
               <div className="flex items-center gap-3">
@@ -110,13 +110,13 @@ export default function HomePage() {
           </div>
 
           {/* Bottom Floating Bento Dock (Matching Reference Image 3) */}
-          <div className="relative z-10 px-4 sm:px-8 lg:px-10 pb-6 sm:pb-9">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
+          <div className="relative z-10 px-4 sm:px-8 lg:px-10 pb-5 sm:pb-7">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
               {/* 1. Featured Project Switcher Card (Bottom-Left) */}
-              <div className="lg:col-span-5 bg-white/90 backdrop-blur-xl border border-white/80 rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 shadow-2xl flex items-center gap-4 anim-float-subtle-1">
+              <div className="lg:col-span-5 bg-white/90 backdrop-blur-xl border border-white/80 rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-2xl flex items-center gap-3 sm:gap-4 min-w-0 anim-float-subtle-1">
                 <Link
                   href={`/projects/${featuredProject.id}`}
-                  className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shrink-0 border border-neutral-200 group"
+                  className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 border border-neutral-200 group"
                 >
                   <Image
                     src={featuredProject.image}
@@ -402,7 +402,7 @@ export default function HomePage() {
         <div className="w-full relative px-1 sm:px-4">
           <JournalSpreadCarousel
             spreads={CIVIL_JOURNAL_SPREADS}
-            height="clamp(480px, 75vh, 680px)"
+            height="clamp(440px, 68svh, 640px)"
             autoPlay={4500}
           />
         </div>
