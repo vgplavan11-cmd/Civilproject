@@ -236,41 +236,31 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          2. EDITORIAL ABOUT & 3-PHOTO ARCHITECTURAL SHOWCASE (Reference Image 1)
+          2. EDITORIAL ABOUT & 3-PHOTO ARCHITECTURAL SHOWCASE
          ========================================================================= */}
       <section className="section-pad bg-white border-y border-neutral-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Asymmetric Editorial Top Row */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
-            <div className="lg:col-span-3">
-              <span className="text-xs font-bold uppercase tracking-widest text-neutral-500">
-                About Elite Home
+          {/* Centered Editorial Header */}
+          <div className="max-w-3xl mx-auto text-center space-y-4 mb-10 sm:mb-12 flex flex-col items-center">
+            <h2 className="font-display section-title font-bold text-neutral-950">
+              Crafted for{" "}
+              <span className="font-editorial italic font-semibold text-[#9e7339]">
+                quality workmanship
               </span>
-            </div>
+              , proper planning, and trust.
+            </h2>
 
-            <div className="lg:col-span-9 space-y-4">
-              <h2 className="font-display section-title font-bold text-neutral-950">
-                Crafted for{" "}
-                <span className="font-editorial italic font-semibold text-[#9e7339]">
-                  quality workmanship
-                </span>
-                , proper planning, and trust.
-              </h2>
+            <p className="text-xs sm:text-sm text-neutral-500 max-w-md leading-relaxed">
+              Focused on your requirements, budget, and lasting satisfaction.
+            </p>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-                <p className="text-xs text-neutral-500 max-w-md leading-relaxed">
-                  Focused on your requirements, budget, and lasting satisfaction.
-                </p>
-
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-neutral-950 text-neutral-950 hover:bg-neutral-950 hover:text-white text-xs font-bold transition-all self-start sm:self-auto shrink-0"
-                >
-                  <span>About Us</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-neutral-950 text-neutral-950 hover:bg-neutral-950 hover:text-white text-xs font-bold transition-all shrink-0"
+            >
+              <span>About Us</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
           {/* 3-Column Rounded Architectural Photo Trio */}

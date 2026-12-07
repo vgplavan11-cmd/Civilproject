@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 
 export default function AboutPage() {
-  const [activeTab, setActiveTab] = useState<"vision" | "mission">("vision");
 
   const coreValues = [
     {
@@ -196,41 +195,9 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          {/* Tab Controls */}
-          <div className="flex justify-center mb-8">
-            <div className="bg-white/70 backdrop-blur-md border border-[#dfd1be] rounded-full p-1.5 flex items-center gap-1 shadow-xs">
-              <button
-                onClick={() => setActiveTab("vision")}
-                className={`px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === "vision"
-                    ? "bg-[#9e7339] text-white shadow-sm"
-                    : "text-neutral-700 hover:text-neutral-950"
-                }`}
-              >
-                Our Vision
-              </button>
-              <button
-                onClick={() => setActiveTab("mission")}
-                className={`px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === "mission"
-                    ? "bg-[#9e7339] text-white shadow-sm"
-                    : "text-neutral-700 hover:text-neutral-950"
-                }`}
-              >
-                Our Mission
-              </button>
-            </div>
-          </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* Vision Pane */}
-            <div
-              className={`p-8 rounded-3xl backdrop-blur-md border transition-all duration-500 relative overflow-hidden flex flex-col justify-between ${
-                activeTab === "vision"
-                  ? "bg-white/85 border-[#c7a982] shadow-xl scale-[1.02]"
-                  : "bg-white/55 border-[#e2d6c5] hover:bg-white/75 hover:border-[#cdb596]"
-              }`}
-            >
+            <div className="p-8 rounded-3xl backdrop-blur-md border bg-white/85 border-[#c7a982] shadow-xl hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-2xl bg-[#9e7339] text-white flex items-center justify-center mb-5 shadow-md">
                   <Eye className="w-6 h-6" />
@@ -253,15 +220,9 @@ export default function AboutPage() {
             </div>
 
             {/* Mission Pane */}
-            <div
-              className={`p-8 rounded-3xl backdrop-blur-md border transition-all duration-500 relative overflow-hidden flex flex-col justify-between ${
-                activeTab === "mission"
-                  ? "bg-white/85 border-[#c7a982] shadow-xl scale-[1.02]"
-                  : "bg-white/55 border-[#e2d6c5] hover:bg-white/75 hover:border-[#cdb596]"
-              }`}
-            >
+            <div className="p-8 rounded-3xl backdrop-blur-md border bg-white/85 border-[#c7a982] shadow-xl hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#ede3d4] text-[#855e2b] border border-[#dfd1be] flex items-center justify-center mb-5 shadow-sm">
+                <div className="w-12 h-12 rounded-2xl bg-[#9e7339] text-white flex items-center justify-center mb-5 shadow-md">
                   <Target className="w-6 h-6" />
                 </div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#9e7339] block mb-2">
