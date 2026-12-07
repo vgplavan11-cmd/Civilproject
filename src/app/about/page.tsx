@@ -57,8 +57,8 @@ export default function AboutPage() {
       <section className="relative w-full min-h-[100svh] border-b border-neutral-200 flex flex-col justify-center overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-16">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/portfolio/home-hero-elevation.jpg"
-            alt="Elite Home Residential Construction"
+            src="/images/portfolio/office-reception.jpg"
+            alt="Elite Home Architectural Studio & Interiors"
             fill
             sizes="100vw"
             priority
