@@ -14,6 +14,7 @@ import {
   Star,
   MapPin,
   ExternalLink,
+  Play,
 } from "lucide-react";
 import { civilServices } from "@/data/servicesData";
 import { companyInfo } from "@/data/companyData";
@@ -535,6 +536,57 @@ export default function HomePage() {
                 </span>
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          9. HORIZONTAL DEMO VIDEO SHOWCASE (End of Home Page)
+         ========================================================================= */}
+      <section className="section-pad bg-white border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative w-full aspect-[16/9] lg:aspect-[21/9] rounded-[24px] sm:rounded-[32px] overflow-hidden border border-neutral-200 shadow-2xl bg-neutral-950 group">
+            <Image
+              src="/images/portfolio/courtyard-foyer.jpg"
+              alt="Elite Home Project Walkthrough Demo Video"
+              fill
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover object-center opacity-90 group-hover:scale-[1.02] transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent pointer-events-none" />
+
+            {/* Centered Play Button */}
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 z-10 px-4 text-center">
+              <button
+                type="button"
+                aria-label="Play Project Showcase Video"
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/95 hover:bg-amber-400 text-neutral-950 flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+              >
+                <Play className="w-6 h-6 sm:w-7 sm:h-7 fill-neutral-950 ml-1" />
+              </button>
+              <span className="px-3.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[11px] font-display font-bold uppercase tracking-[0.2em] text-white">
+                Demo Video &bull; Walkthrough Coming Soon
+              </span>
+            </div>
+          </div>
+
+          {/* Editorial Video Caption Strip */}
+          <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-neutral-950 tracking-tight">
+                Project Walkthrough <span className="font-editorial italic font-semibold text-[#9e7339]">Film</span>
+              </h2>
+              <p className="text-xs text-neutral-500 mt-0.5">
+                Site progress, architectural details, and completed spaces by Elite Home.
+              </p>
+            </div>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 text-xs font-bold text-neutral-950 hover:text-[#9e7339] transition-colors self-start sm:self-auto"
+            >
+              <span>View All Projects</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
       </section>
