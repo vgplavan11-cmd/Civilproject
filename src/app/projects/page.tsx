@@ -106,13 +106,13 @@ export default function ProjectsPage() {
       {/* =========================================================================
           1. UNIFIED VIEWPORT-FITTED HERO, FILTER & PROJECTS GRID
          ========================================================================= */}
-      <section className="bg-[#f7f6f3] border-b border-neutral-200 pt-24 sm:pt-28 pb-12 sm:pb-14 relative overflow-hidden">
+      <section className="page-hero-shell bg-[#f7f6f3] border-b border-neutral-200 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Header & Filter Bar */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-slate-200/90">
             <div className="max-w-2xl">
-              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-neutral-950 tracking-tight leading-[1.06]">
+              <h1 className="font-display hero-title font-bold text-neutral-950">
                 Our Construction <span className="font-editorial italic font-semibold text-[#9e7339]">Projects</span>
               </h1>
               <p className="text-xs text-slate-500 mt-2 leading-relaxed font-normal max-w-lg">
@@ -252,7 +252,7 @@ export default function ProjectsPage() {
       {/* =========================================================================
           2. PROJECT PHOTO GALLERY
          ========================================================================= */}
-      <section className="py-14 sm:py-16 bg-white border-b border-slate-200">
+      <section className="section-pad bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
@@ -260,7 +260,7 @@ export default function ProjectsPage() {
                 <Camera className="w-4 h-4 text-amber-500" />
                 <span>Project Gallery</span>
               </div>
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight leading-none">
+              <h2 className="font-display section-title font-bold text-neutral-950">
                 Site &amp; Architectural <span className="font-editorial italic font-semibold text-[#9e7339]">Photo Gallery</span>
               </h2>
               <p className="text-xs text-slate-500 mt-1">

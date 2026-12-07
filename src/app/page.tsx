@@ -50,7 +50,7 @@ export default function HomePage() {
       {/* =========================================================================
           1. FULL-BLEED ARCHITECTURAL HERO SECTION
          ========================================================================= */}
-      <section className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden pt-24 sm:pt-28 pb-6 sm:pb-8">
+      <section className="hero-shell relative w-full flex flex-col justify-between overflow-hidden">
         {/* Full-Bleed Architectural Background Photo covering 100% of the section */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -65,8 +65,8 @@ export default function HomePage() {
         </div>
 
         {/* Main Hero Content Area */}
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-6 flex-1 flex flex-col justify-center">
-          <div className="max-w-2xl space-y-5 sm:space-y-6">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-[clamp(1rem,3svh,2.5rem)] flex-1 flex flex-col justify-center">
+          <div className="max-w-2xl space-y-[clamp(0.85rem,2svh,1.5rem)]">
               {/* Spaced Architectural Eyebrow */}
               <div className="flex items-center gap-3">
                 <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.22em] text-neutral-200 drop-shadow-xs">
@@ -76,7 +76,7 @@ export default function HomePage() {
               </div>
 
               {/* Editorial Display Headline */}
-              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.03em] leading-[1.04] text-white drop-shadow-sm">
+              <h1 className="font-display hero-title font-bold text-white drop-shadow-sm">
                 Building Spaces, <br />
                 <span className="font-editorial italic font-semibold text-amber-400">
                   Elevating Lives.
@@ -238,7 +238,7 @@ export default function HomePage() {
       {/* =========================================================================
           2. EDITORIAL ABOUT & 3-PHOTO ARCHITECTURAL SHOWCASE (Reference Image 1)
          ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-white border-y border-neutral-200">
+      <section className="section-pad bg-white border-y border-neutral-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Asymmetric Editorial Top Row */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
@@ -249,7 +249,7 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-9 space-y-4">
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-950 tracking-tight leading-[1.14]">
+              <h2 className="font-display section-title font-bold text-neutral-950">
                 Crafted for{" "}
                 <span className="font-editorial italic font-semibold text-[#9e7339]">
                   quality workmanship
@@ -335,14 +335,14 @@ export default function HomePage() {
       {/* =========================================================================
           3. OUR SERVICES (8 Dedicated Services)
          ========================================================================= */}
-      <section className="py-20 bg-[#f7f6f3] border-b border-neutral-200">
+      <section className="section-pad bg-[#f7f6f3] border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-1">
                 What We Deliver
               </span>
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight leading-none">
+              <h2 className="font-display section-title font-bold text-neutral-950">
                 Our <span className="font-editorial italic font-semibold">Services</span>
               </h2>
             </div>
@@ -401,12 +401,12 @@ export default function HomePage() {
       {/* =========================================================================
           5. PROJECT GALLERY SHOWCASE (Interactive Journal Carousel)
          ========================================================================= */}
-      <section className="py-20 bg-white border-b border-neutral-200 overflow-hidden">
+      <section className="section-pad bg-white border-b border-neutral-200 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
           <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-1">
             Portfolio Spread
           </span>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight leading-none">
+          <h2 className="font-display section-title font-bold text-neutral-950">
             Project <span className="font-editorial italic font-semibold">Gallery</span>
           </h2>
           <p className="text-xs text-neutral-500 mt-2 max-w-md mx-auto">
@@ -417,7 +417,7 @@ export default function HomePage() {
         <div className="w-full relative px-1 sm:px-4">
           <JournalSpreadCarousel
             spreads={CIVIL_JOURNAL_SPREADS}
-            height="clamp(440px, 68svh, 640px)"
+            height="clamp(360px, 62svh, 640px)"
             autoPlay={4500}
           />
         </div>
@@ -431,14 +431,14 @@ export default function HomePage() {
       {/* =========================================================================
           7. CUSTOMER REVIEWS
          ========================================================================= */}
-      <section className="py-20 bg-white border-b border-neutral-200">
+      <section className="section-pad bg-white border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>
               <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-1">
                 Testimonials
               </span>
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight leading-none">
+              <h2 className="font-display section-title font-bold text-neutral-950">
                 Customer <span className="font-editorial italic font-semibold">Reviews</span>
               </h2>
               <p className="text-xs text-neutral-500 mt-2 max-w-md">

@@ -73,7 +73,7 @@ const CIVIL_STRIP_ITEMS: StripItem[] = [
 
 export default function CivilInteractiveStrip() {
   return (
-    <section className="py-20 bg-[#0d0d0d] text-white border-b border-neutral-800 relative overflow-hidden">
+    <section className="section-pad bg-[#0d0d0d] text-white border-b border-neutral-800 relative overflow-hidden">
       {/* Background ambient lighting */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-neutral-800/20 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-neutral-900/30 rounded-full blur-3xl pointer-events-none" />
@@ -84,7 +84,7 @@ export default function CivilInteractiveStrip() {
           <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-amber-400 block mb-1.5">
             Our Standards
           </span>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-none">
+          <h2 className="font-display section-title font-bold text-white">
             Why Choose <span className="font-editorial italic font-semibold text-amber-400">Elite Home</span>?
           </h2>
           <p className="text-xs text-neutral-400 mt-3 leading-relaxed">

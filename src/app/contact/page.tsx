@@ -93,11 +93,11 @@ function ContactFormContent() {
   return (
     <div className="bg-[#f7f6f3] min-h-screen">
       {/* 1. Viewport-Fitted Contact & Enquiry Hero */}
-      <section className="bg-[#f7f6f3] border-b border-neutral-200 pt-24 sm:pt-28 pb-12 sm:pb-14 relative overflow-hidden">
+      <section className="page-hero-shell bg-[#f7f6f3] border-b border-neutral-200 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mb-8 sm:mb-10">
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-neutral-950 tracking-tight leading-[1.06]">
+            <h1 className="font-display hero-title font-bold text-neutral-950">
               Get in Touch With <span className="font-editorial italic font-semibold text-[#9e7339]">Elite Home</span>
             </h1>
             <p className="text-xs text-slate-500 mt-2 leading-relaxed font-normal max-w-lg">
@@ -388,7 +388,7 @@ function ContactFormContent() {
       </section>
 
       {/* 2. FAQ Section (Warm Skin-Tone Glassmorphism) */}
-      <section className="py-20 bg-[#f5efe6] text-neutral-950 border-t border-[#e5dacb] relative overflow-hidden">
+      <section className="section-pad bg-[#f5efe6] text-neutral-950 border-t border-[#e5dacb] relative overflow-hidden">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#e6d5be]/50 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white/70 rounded-full blur-3xl pointer-events-none" />
 
@@ -397,7 +397,7 @@ function ContactFormContent() {
             <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-2">
               Quick Answers
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-neutral-950 tracking-tight">
+            <h2 className="font-display section-title font-bold text-neutral-950">
               Frequently Asked <span className="font-editorial italic font-semibold text-[#9e7339]">Questions</span>
             </h2>
           </div>

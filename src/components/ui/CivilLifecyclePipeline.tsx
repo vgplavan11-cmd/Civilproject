@@ -111,7 +111,7 @@ export default function CivilLifecyclePipeline() {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-b from-white via-slate-50 to-white border-b border-slate-200 relative overflow-hidden">
+    <section className="section-pad bg-gradient-to-b from-white via-slate-50 to-white border-b border-slate-200 relative overflow-hidden">
       {/* Ambient floating dust particles */}
       <div className="absolute top-12 left-[8%] w-4 h-4 rounded-full bg-neutral-900/10 border border-neutral-900/20 anim-dust-1 pointer-events-none" />
       <div className="absolute top-1/3 right-[10%] w-3 h-3 rounded-full bg-neutral-900/15 border border-neutral-900/25 anim-dust-2 pointer-events-none" />
@@ -123,7 +123,7 @@ export default function CivilLifecyclePipeline() {
           <span className="text-[10px] font-display font-semibold uppercase tracking-[0.22em] text-[#9e7339] block mb-1.5">
             Step-By-Step Execution
           </span>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight leading-none">
+          <h2 className="font-display section-title font-bold text-neutral-950">
             Our Construction <span className="font-editorial italic font-semibold text-[#9e7339]">Process</span>
           </h2>
           <p className="text-xs text-slate-500 mt-3 leading-relaxed">

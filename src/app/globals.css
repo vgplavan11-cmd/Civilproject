@@ -242,3 +242,39 @@ section + section {
   content-visibility: auto;
   contain-intrinsic-size: auto 600px;
 }
+
+/* =========================================================================
+   Dynamic Fluid Viewport System (All Device Widths & Heights)
+   ========================================================================= */
+:root {
+  --nav-offset: clamp(5rem, 9svh, 6.75rem);
+  --section-py: clamp(2.75rem, 6svh, 5rem);
+}
+
+.hero-shell {
+  min-height: 100svh;
+  padding-top: var(--nav-offset);
+  padding-bottom: clamp(1.25rem, 3.5svh, 2.5rem);
+}
+
+.page-hero-shell {
+  padding-top: calc(var(--nav-offset) + clamp(0.5rem, 1.5svh, 1.25rem));
+  padding-bottom: clamp(2.25rem, 5svh, 3.75rem);
+}
+
+.section-pad {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+}
+
+.hero-title {
+  font-size: clamp(2.125rem, 4.2vw + 0.75rem, 4.65rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 2.8vw + 0.65rem, 3.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}

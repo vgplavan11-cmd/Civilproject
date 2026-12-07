@@ -149,8 +149,8 @@ export default function CivilInvestmentStackingCards() {
               <StackingCardItem
                 key={index}
                 index={index}
-                className="mb-[14vh] sm:mb-[18vh] last:mb-0"
-                topPosition={`calc(clamp(108px, 16vh, 148px) + ${index * 10}px)`}
+                className="mb-[clamp(4.5rem,12svh,10rem)] last:mb-0"
+                topPosition={`calc(clamp(88px, 13svh, 140px) + ${index * 8}px)`}
               >
                 <div
                   className={cn(

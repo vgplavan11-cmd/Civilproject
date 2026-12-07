@@ -54,7 +54,7 @@ export default function AboutPage() {
       {/* =========================================================================
           1. PAGE HERO (Full-Bleed Background Image matching Home Page)
          ========================================================================= */}
-      <section className="relative w-full min-h-[100svh] border-b border-neutral-200 flex flex-col justify-center overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-16">
+      <section className="hero-shell relative w-full border-b border-neutral-200 flex flex-col justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/portfolio/office-reception.jpg"
@@ -71,7 +71,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column: About Elite Home */}
             <div className="lg:col-span-6 space-y-6">
-              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.06] drop-shadow-sm">
+              <h1 className="font-display hero-title font-bold text-white drop-shadow-sm">
                 About <br />
                 <span className="font-editorial italic font-semibold text-amber-400">
                   Elite Home.
@@ -182,7 +182,7 @@ export default function AboutPage() {
       {/* =========================================================================
           2. VISION & MISSION WARM SKIN-TONE GLASS WORKSPACE
          ========================================================================= */}
-      <section className="py-20 bg-[#f5efe6] text-neutral-950 border-b border-[#e5dacb] relative overflow-hidden">
+      <section className="section-pad bg-[#f5efe6] text-neutral-950 border-b border-[#e5dacb] relative overflow-hidden">
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#e6d5be]/50 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-white/70 rounded-full blur-3xl pointer-events-none" />
 
@@ -191,7 +191,7 @@ export default function AboutPage() {
             <span className="text-[10px] font-display uppercase tracking-[0.22em] text-[#9e7339] font-bold block mb-2">
               Our Purpose
             </span>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight">
+            <h2 className="font-display section-title font-bold text-neutral-950">
               Vision &amp; <span className="font-editorial italic font-semibold text-[#9e7339]">Mission</span>
             </h2>
           </div>
@@ -287,13 +287,13 @@ export default function AboutPage() {
       {/* =========================================================================
           3. CORE VALUES
          ========================================================================= */}
-      <section className="py-20 bg-slate-50 border-b border-slate-200">
+      <section className="section-pad bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-neutral-500 block mb-2">
               Our Commitment
             </span>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-950 tracking-tight">
+            <h2 className="font-display section-title font-bold text-slate-950">
               Built on <span className="font-editorial italic font-semibold text-[#9e7339]">Trust</span> &amp; Transparency
             </h2>
             <p className="text-xs text-slate-500 mt-2">

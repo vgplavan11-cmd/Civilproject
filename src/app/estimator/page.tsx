@@ -15,11 +15,11 @@ export default function EstimatorPage() {
   return (
     <div className="bg-[#f7f6f3] min-h-screen">
       {/* 1. Interactive Cost Calculator - Viewport Fitted */}
-      <section className="bg-[#f7f6f3] border-b border-neutral-200 pt-24 sm:pt-28 pb-12 sm:pb-14 relative overflow-hidden">
+      <section className="page-hero-shell bg-[#f7f6f3] border-b border-neutral-200 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mb-6 sm:mb-8">
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-neutral-950 tracking-tight leading-[1.06]">
+            <h1 className="font-display hero-title font-bold text-neutral-950">
               Online Quotation &amp; <span className="font-editorial italic font-semibold text-[#9e7339]">Cost Calculator</span>
             </h1>
             <p className="text-xs text-slate-500 mt-2 leading-relaxed font-normal max-w-lg">
@@ -32,10 +32,10 @@ export default function EstimatorPage() {
       </section>
 
       {/* 2. Construction Cost Stages */}
-      <section className="py-16 bg-slate-50 border-b border-slate-200">
+      <section className="section-pad bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-slate-950 tracking-tight leading-none">
+            <h2 className="font-display section-title font-bold text-slate-950">
               Stage-Wise <span className="font-editorial italic font-semibold text-[#9e7339]">Planning</span>
             </h2>
             <p className="text-xs text-slate-500 mt-3">
