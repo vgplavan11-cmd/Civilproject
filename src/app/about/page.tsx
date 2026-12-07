@@ -180,29 +180,31 @@ export default function AboutPage() {
       </section>
 
       {/* =========================================================================
-          2. VISION & MISSION 3D GLASS WORKSPACE
+          2. VISION & MISSION WARM SKIN-TONE GLASS WORKSPACE
          ========================================================================= */}
-      <section className="py-20 bg-[#0d0d0d] text-white border-b border-neutral-800 relative overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-neutral-800/30 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
+      <section className="py-20 bg-[#f5efe6] text-neutral-950 border-b border-[#e5dacb] relative overflow-hidden">
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#e6d5be]/50 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-white/70 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold block mb-2">
+            <span className="text-[10px] font-display uppercase tracking-[0.22em] text-[#9e7339] font-bold block mb-2">
               Our Purpose
             </span>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight">
-              Vision &amp; <span className="font-editorial italic font-semibold text-amber-400">Mission</span>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-950 tracking-tight">
+              Vision &amp; <span className="font-editorial italic font-semibold text-[#9e7339]">Mission</span>
             </h2>
           </div>
 
           {/* Tab Controls */}
           <div className="flex justify-center mb-8">
-            <div className="bg-neutral-900 border border-neutral-800 rounded-full p-1.5 flex items-center gap-1">
+            <div className="bg-white/70 backdrop-blur-md border border-[#dfd1be] rounded-full p-1.5 flex items-center gap-1 shadow-xs">
               <button
                 onClick={() => setActiveTab("vision")}
                 className={`px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === "vision" ? "bg-white text-black shadow-md" : "text-neutral-400 hover:text-white"
+                  activeTab === "vision"
+                    ? "bg-[#9e7339] text-white shadow-sm"
+                    : "text-neutral-700 hover:text-neutral-950"
                 }`}
               >
                 Our Vision
@@ -210,7 +212,9 @@ export default function AboutPage() {
               <button
                 onClick={() => setActiveTab("mission")}
                 className={`px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === "mission" ? "bg-white text-black shadow-md" : "text-neutral-400 hover:text-white"
+                  activeTab === "mission"
+                    ? "bg-[#9e7339] text-white shadow-sm"
+                    : "text-neutral-700 hover:text-neutral-950"
                 }`}
               >
                 Our Mission
@@ -221,58 +225,58 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* Vision Pane */}
             <div
-              className={`p-8 rounded-3xl border transition-all duration-500 relative overflow-hidden flex flex-col justify-between ${
+              className={`p-8 rounded-3xl backdrop-blur-md border transition-all duration-500 relative overflow-hidden flex flex-col justify-between ${
                 activeTab === "vision"
-                  ? "bg-gradient-to-br from-[#1c1c1c] via-[#141414] to-[#0d0d0d] border-neutral-600 shadow-2xl scale-[1.02]"
-                  : "bg-[#141414]/80 border-neutral-800/80 hover:border-neutral-700"
+                  ? "bg-white/85 border-[#c7a982] shadow-xl scale-[1.02]"
+                  : "bg-white/55 border-[#e2d6c5] hover:bg-white/75 hover:border-[#cdb596]"
               }`}
             >
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-white text-black flex items-center justify-center mb-5 shadow-lg">
+                <div className="w-12 h-12 rounded-2xl bg-[#9e7339] text-white flex items-center justify-center mb-5 shadow-md">
                   <Eye className="w-6 h-6" />
                 </div>
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-400 block mb-2">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#9e7339] block mb-2">
                   Our Vision
                 </span>
-                <h3 className="text-2xl font-black text-white tracking-tight mb-4">
+                <h3 className="text-2xl font-black text-neutral-950 tracking-tight mb-4">
                   Trusted Construction Excellence
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed font-normal">
                   To become a trusted construction company known for quality, reliability and customer satisfaction.
                 </p>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-neutral-800/80 flex items-center gap-2 text-xs text-neutral-400 font-mono">
-                <CheckCircle2 className="w-4 h-4 text-amber-400" />
+              <div className="mt-8 pt-6 border-t border-[#ebe0d1] flex items-center gap-2 text-xs text-neutral-600 font-mono">
+                <CheckCircle2 className="w-4 h-4 text-[#9e7339]" />
                 <span>Quality &bull; Reliability &bull; Satisfaction</span>
               </div>
             </div>
 
             {/* Mission Pane */}
             <div
-              className={`p-8 rounded-3xl border transition-all duration-500 relative overflow-hidden flex flex-col justify-between ${
+              className={`p-8 rounded-3xl backdrop-blur-md border transition-all duration-500 relative overflow-hidden flex flex-col justify-between ${
                 activeTab === "mission"
-                  ? "bg-gradient-to-br from-[#1c1c1c] via-[#141414] to-[#0d0d0d] border-neutral-600 shadow-2xl scale-[1.02]"
-                  : "bg-[#141414]/80 border-neutral-800/80 hover:border-neutral-700"
+                  ? "bg-white/85 border-[#c7a982] shadow-xl scale-[1.02]"
+                  : "bg-white/55 border-[#e2d6c5] hover:bg-white/75 hover:border-[#cdb596]"
               }`}
             >
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-amber-400 text-black flex items-center justify-center mb-5 shadow-lg">
+                <div className="w-12 h-12 rounded-2xl bg-[#ede3d4] text-[#855e2b] border border-[#dfd1be] flex items-center justify-center mb-5 shadow-sm">
                   <Target className="w-6 h-6" />
                 </div>
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-300 block mb-2">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#9e7339] block mb-2">
                   Our Mission
                 </span>
-                <h3 className="text-2xl font-black text-white tracking-tight mb-4">
+                <h3 className="text-2xl font-black text-neutral-950 tracking-tight mb-4">
                   Dependable Construction Solutions
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed font-normal">
                   To deliver dependable construction solutions through proper planning, quality materials, responsible execution and customer-focused service.
                 </p>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-neutral-800/80 flex items-center gap-2 text-xs text-neutral-400 font-mono">
-                <CheckCircle2 className="w-4 h-4 text-amber-400" />
+              <div className="mt-8 pt-6 border-t border-[#ebe0d1] flex items-center gap-2 text-xs text-neutral-600 font-mono">
+                <CheckCircle2 className="w-4 h-4 text-[#9e7339]" />
                 <span>Proper Planning &amp; Responsible Execution</span>
               </div>
             </div>

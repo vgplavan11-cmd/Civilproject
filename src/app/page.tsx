@@ -54,8 +54,8 @@ export default function HomePage() {
         {/* Full-Bleed Architectural Background Photo covering 100% of the section */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/portfolio/courtyard-foyer.jpg"
-            alt="Elite Home Courtyard & Teakwood Architecture"
+            src="/images/portfolio/elevation-3d.jpg"
+            alt="Elite Home Architectural Elevation"
             fill
             sizes="100vw"
             priority
